@@ -34,6 +34,28 @@ body.locked .wrap{visibility:hidden}
 /* cover */
 #cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
  background:transparent;transition:opacity .8s,transform .8s}
+
+#coverInner{display:flex;flex-direction:column;align-items:center;width:100%;transition:opacity .5s,transform .6s}
+#cover.opening #coverInner{opacity:0;transform:translateY(40px) scale(.96);pointer-events:none}
+#envScene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;perspective:900px;transition:opacity .5s .25s}
+#cover.opening #envScene{opacity:1}
+.envelope{position:relative;width:min(290px,80vw);height:min(194px,54vw);transform:translateY(40px) scale(.9);filter:drop-shadow(0 22px 24px rgba(60,40,10,.35));transition:transform .7s .3s cubic-bezier(.2,.8,.2,1)}
+#cover.opening .envelope{transform:translateY(30px) scale(1)}
+.env-back{position:absolute;inset:0;border-radius:6px;background:#e6d2a8}
+.env-front{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#f6e8c8,#ead6ab);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;background:linear-gradient(180deg,#e4cd9c,#f1dfb6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;border-radius:6px 6px 0 0}
+.seal{position:absolute;left:50%;top:58%;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c56a,var(--accent));box-shadow:0 3px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:20px;transition:opacity .3s}
+.letter{position:absolute;left:5%;right:5%;top:6%;height:86%;z-index:2;background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#181a1f;padding:8px}
+.lt-s{font-size:9px}.lt-n{font-size:22px;line-height:1.1}.lt-i{font-size:26px}
+#cover.open .env-flap{animation:flapOpen .8s forwards}
+#cover.open .seal{opacity:0}
+#cover.open .letter{animation:letterOut 1s .7s cubic-bezier(.2,.8,.2,1) forwards}
+#cover.zoom .letter{animation:letterZoom .9s cubic-bezier(.6,0,.3,1) forwards}
+#cover.zoom .env-flap,#cover.zoom .env-front,#cover.zoom .env-back{opacity:0;transition:opacity .4s}
+#cover.zoom{background:transparent;transition:opacity .9s .2s}
+@keyframes flapOpen{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(180deg);z-index:1}}
+@keyframes letterOut{from{transform:translateY(0)}to{transform:translateY(-62%)}}
+@keyframes letterZoom{from{transform:translateY(-62%) scale(1);opacity:1}to{transform:translateY(-30%) scale(7);opacity:0}}
 #cover.hide{opacity:0;transform:scale(1.05);pointer-events:none}
 #cover .cp{position:relative;width:176px;height:176px;border-radius:50%;border:4px solid #fff;outline:2px solid var(--accent);box-shadow:0 14px 34px -12px rgba(30,30,60,.5);background:#e8e2d6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:6px}
 #cover h1{font-size:32px;line-height:1.2;margin:14px 0 10px;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden}
@@ -84,6 +106,7 @@ footer{text-align:center;padding:10px 0 60px}
 <div id="deco"></div>
 <canvas id="fx"></canvas>
 <div id="cover">
+<div id="coverInner">
   <div class="cpw"><div id="laurel"></div><div class="cp" id="coverPhoto"></div></div>
   <div class="small" id="topLabel"></div>
   <h1 class="serif" id="coverName"></h1>
@@ -93,6 +116,14 @@ footer{text-align:center;padding:10px 0 60px}
   <div class="script line" id="i2" style="color:var(--accent)"></div>
   <div class="small" style="margin-top:12px" id="i3"></div>
   <button id="openBtn"></button>
+</div>
+<div id="envScene"><div class="envelope" id="envelope">
+  <div class="env-back"></div>
+  <div class="letter"><div class="lt-s small" id="ltA"></div><div class="lt-n script" id="ltN"></div><div class="lt-i">🎓</div></div>
+  <div class="env-front"></div>
+  <div class="env-flap"></div>
+  <div class="seal">🎓</div>
+</div></div>
 </div>
 
 <div class="wrap">
@@ -320,8 +351,16 @@ function boot(C){
   var audio=$('audio'), mb=$('music');
   if(C.music){audio.src=C.music;mb.style.display='block';mb.textContent='♪ '+(C.musicLabel||'Music');
     mb.onclick=function(){if(audio.paused){audio.play();mb.style.opacity=1}else{audio.pause();mb.style.opacity=.6}}}
-  $('openBtn').onclick=function(){document.body.classList.remove('locked');$('cover').classList.add('hide');setTimeout(function(){$('cover').style.display='none'},900);
-    if(C.music)audio.play().catch(function(){});};
+  t('ltA',C.inviteLine1); t('ltN',C.name);
+  var opened=false;
+  $('openBtn').onclick=function(){
+    if(opened)return; opened=true;
+    var cv=$('cover'); if(C.music)audio.play().catch(function(){});
+    cv.classList.add('opening');
+    setTimeout(function(){cv.classList.add('open')},900);
+    setTimeout(function(){document.body.classList.remove('locked');cv.classList.add('zoom')},2500);
+    setTimeout(function(){cv.style.display='none'},3600);
+  };
 
   // reveal on scroll
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
