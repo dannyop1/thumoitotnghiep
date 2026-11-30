@@ -111,6 +111,7 @@ textarea{min-height:90px}
 
 <script src="config.js"></script>
 <script>
+function adminInit(){
 var KEY='inviteDraft';
 var C;
 try{C=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -209,6 +210,21 @@ function pub(){
   .finally(function(){btn.disabled=false;btn.textContent='☁ Đăng lên web'});
 }
 $('#pub').onclick=pub;
+
+}
+(function(){
+  var base=window.INVITE_CONFIG||{};
+  function start(msg){adminInit(); if(msg){var n=document.getElementById('apiNote'); if(n) n.innerHTML+=' <b>'+msg+'</b>'}}
+  if(!base.api) return start();
+  fetch(base.api).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){
+    var rec=Array.isArray(l)&&l.length?l[l.length-1]:null;
+    if(rec&&rec.data){
+      var remote=typeof rec.data==='string'?JSON.parse(rec.data):rec.data;
+      try{localStorage.setItem('inviteDraft',JSON.stringify(Object.assign({},base,remote)))}catch(e){}
+      start('✔ Đã tải dữ liệu hiện tại từ API.');
+    } else start('(API chưa có dữ liệu, đang dùng config.js)');
+  }).catch(function(){start('⚠ Không tải được API, đang dùng bản nháp/config.js.')});
+})();
 </script>
 </body>
 </html>
