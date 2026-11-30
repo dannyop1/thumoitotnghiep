@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư mời tốt nghiệp</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c0392b;--bg1:#6b7f92;--bg2:#2b3644;--ink:#181a1f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));background-attachment:fixed}
+.wrap{max-width:440px;margin:0 auto;padding:0 18px}
+.serif{font-family:'Playfair Display',Georgia,serif}.script{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
+.small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
+ background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));transition:opacity .8s,transform .8s}
+#cover.hide{opacity:0;transform:scale(1.05);pointer-events:none}
+#cover h1{font-size:34px;line-height:1.2;margin:18px 0 10px;font-weight:600}
+#cover .line{font-size:26px;margin:2px 0}
+#cover button{margin-top:34px;padding:14px 30px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;font:500 14px Inter;letter-spacing:.08em;backdrop-filter:blur(6px)}
+#cover button:active{transform:scale(.97)}
+
+/* card */
+.stage{padding:34px 0 8px;display:flex;flex-direction:column;align-items:center}
+.scene{perspective:1400px;width:300px;height:450px;max-width:84vw;max-height:126vw;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{width:100%;height:100%;position:relative;transform-style:preserve-3d;cursor:grab}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ box-shadow:0 24px 55px -14px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.7)}
+.front{background:linear-gradient(160deg,#f8f4ee,#e9dfd1);color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 22px}
+.front .ph{flex:1;width:100%;margin:14px 0;border-radius:14px;background:linear-gradient(160deg,#cfd8e0,#9fb0bf) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:64px}
+.front .nm{font-size:24px;font-weight:600;line-height:1.2}
+.front .yr{color:var(--accent);font-size:11px;letter-spacing:.35em}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#1f2a37,#38485a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.back .l1{font-size:30px}.back .l2{font-size:22px;margin:6px 0 20px;color:#f1d9b5}.back .l3{font-size:14px;opacity:.85;line-height:1.5}
+.back .nm{font-size:24px;margin-top:8px}
+.back .rule{width:50px;height:1px;background:var(--accent);margin:18px 0}
+.shadow{width:220px;height:22px;margin-top:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%);filter:blur(7px)}
+.hint{margin-top:16px}
+.cardno{margin-bottom:6px}
+
+section{margin:34px 0}
+.glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:24px 20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.msg h2{font-size:22px;margin:0 0 12px;font-weight:500}
+.msg p{font-size:15px;line-height:1.7;margin:0 0 14px;opacity:.92}
+.msg .sg{font-size:24px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.count b{display:block;font:600 30px 'Playfair Display';}
+.count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.row{margin-bottom:18px}.row:last-child{margin-bottom:0}
+.row h3{margin:0 0 6px}
+.row p{margin:0;line-height:1.55;font-size:15px}
+.btn{display:inline-block;margin-top:10px;color:#fff;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:1px}
+.park a{display:block;margin-top:8px;color:#fff;font-size:14px;text-decoration:none;opacity:.9}
+.park a::before{content:attr(data-n);display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent);margin-right:8px;font-size:11px}
+.sch{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}.sch:first-of-type{border-top:0}
+.sch time{flex:0 0 106px;font-weight:600;font-size:14px;color:#f1d9b5}.sch div{font-size:14px;line-height:1.5}
+footer{text-align:center;padding:10px 0 60px}
+#music{position:fixed;right:12px;bottom:12px;z-index:60;display:none;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font:12px Inter;backdrop-filter:blur(6px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="small" id="topLabel"></div>
+  <h1 class="serif" id="coverName"></h1>
+  <div class="small" id="subtitle"></div>
+  <div style="height:36px"></div>
+  <div class="script line" id="i1"></div>
+  <div class="script line" id="i2" style="color:#f1d9b5"></div>
+  <div class="small" style="margin-top:12px" id="i3"></div>
+  <button id="openBtn"></button>
+</div>
+
+<div class="wrap">
+  <div class="stage">
+    <div class="small cardno" id="cardNo"></div>
+    <div class="scene" id="scene">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="yr" id="frYear"></div>
+          <div class="ph" id="ph"></div>
+          <div class="nm serif" id="frName"></div>
+        </div>
+        <div class="face back">
+          <div class="script l1" id="b1"></div>
+          <div class="script l2" id="b2"></div>
+          <div class="rule"></div>
+          <div class="l3" id="b3"></div>
+          <div class="nm serif" id="bName"></div>
+        </div>
+      </div>
+    </div>
+    <div class="shadow"></div>
+    <div class="small hint" id="hint"></div>
+  </div>
+
+  <section class="glass msg reveal">
+    <h2 class="script" id="mTitle"></h2>
+    <p id="mBody"></p>
+    <div class="small" id="sOff"></div>
+    <div class="script sg" id="sName"></div>
+  </section>
+
+  <section class="glass reveal">
+    <div class="count">
+      <div><b id="cd">00</b><span>Days</span></div><div><b id="ch">00</b><span>Hours</span></div>
+      <div><b id="cm">00</b><span>Mins</span></div><div><b id="cs">00</b><span>Secs</span></div>
+    </div>
+  </section>
+
+  <section class="glass reveal">
+    <div class="row"><div class="small">Date &amp; Time</div><p class="serif" style="font-size:19px;margin-top:6px" id="dText"></p><p id="tText" style="opacity:.85"></p></div>
+    <div class="row"><div class="small">Venue</div><p class="serif" style="font-size:18px;margin-top:6px" id="vName"></p><p id="vAddr" style="opacity:.85"></p><a class="btn" id="mapBtn" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+    <div class="row park"><div class="small">Parking</div><p id="pNote" style="margin-top:6px;opacity:.85"></p><div id="pList"></div></div>
+  </section>
+
+  <section class="glass reveal">
+    <div class="small" style="margin-bottom:10px">Schedule</div>
+    <div id="sched"></div>
+  </section>
+
+  <footer class="small" id="footer"></footer>
+</div>
+<button id="music"></button>
+<audio id="audio" loop></audio>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C = window.INVITE_CONFIG || {};
+  if (location.search.indexOf('preview=1')>-1) {
+    try { var d = localStorage.getItem('inviteDraft'); if (d) C = JSON.parse(d); } catch(e){}
+  }
+  var $ = function(id){return document.getElementById(id)};
+  var t = function(id,v){ $(id).textContent = v||'' };
+  var r = document.documentElement.style;
+  r.setProperty('--accent', C.accent||'#c0392b'); r.setProperty('--bg1', C.bg1||'#6b7f92'); r.setProperty('--bg2', C.bg2||'#2b3644');
+  document.title = (C.pageTitle||'Graduation') + ' — ' + (C.name||'');
+  t('topLabel',C.topLabel); t('coverName',C.name); t('subtitle',C.subtitle);
+  t('i1',C.inviteLine1); t('i2',C.inviteLine2); t('i3',C.inviteLine3); t('openBtn',C.openButton);
+  t('cardNo',(C.cardNo||'')+' '+(C.name||'')); t('frYear',C.pageTitle); t('frName',C.name);
+  t('b1',C.inviteLine1); t('b2',C.inviteLine2); t('b3',C.backText); t('bName',C.name);
+  t('hint',(C.flipHint||'Tap card to flip')+' · Swipe to rotate');
+  if (C.photo) $('ph').style.backgroundImage = 'url("'+C.photo.replace(/"/g,'%22')+'")'; else $('ph').textContent='🎓';
+  t('mTitle',C.messageTitle); t('mBody',C.message); t('sOff',C.signOff); t('sName',C.signName);
+  t('dText',C.dateText); t('tText',C.timeText); t('vName',C.venueName); t('vAddr',C.venueAddress);
+  $('mapBtn').href = C.mapUrl||'#'; if(!C.mapUrl) $('mapBtn').style.display='none';
+  t('pNote',C.parkingNote);
+  (C.parking||[]).forEach(function(p,i){var a=document.createElement('a');a.href=p.url||'#';a.target='_blank';a.rel='noopener';a.dataset.n=i+1;a.textContent=p.text+' ↗';$('pList').appendChild(a)});
+  (C.schedule||[]).forEach(function(s){var d=document.createElement('div');d.className='sch';var a=document.createElement('time');a.textContent=s.time;var b=document.createElement('div');b.textContent=s.text;d.append(a,b);$('sched').appendChild(d)});
+  t('footer',C.footer);
+
+  // countdown
+  var target = new Date(C.eventDate).getTime();
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){var s=Math.max(0,Math.floor((target-Date.now())/1000));if(isNaN(s))s=0;
+    t('cd',pad(Math.floor(s/86400)));t('ch',pad(Math.floor(s%86400/3600)));t('cm',pad(Math.floor(s%3600/60)));t('cs',pad(s%60))}
+  tick(); setInterval(tick,1000);
+
+  // card: tap = flip, drag = rotate
+  var card=$('card'), rot=0, startX=0, startRot=0, dragging=false, moved=false;
+  function apply(anim){card.style.transition=anim?'transform .6s cubic-bezier(.2,.8,.2,1)':'none';card.style.transform='rotateY('+rot+'deg)'}
+  var scene=$('scene');
+  scene.addEventListener('pointerdown',function(e){dragging=true;moved=false;startX=e.clientX;startRot=rot;scene.setPointerCapture(e.pointerId)});
+  scene.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-startX;if(Math.abs(dx)>6)moved=true;if(moved){rot=startRot+dx*.9;apply(false)}});
+  function end(){if(!dragging)return;dragging=false;
+    rot = moved ? Math.round(rot/180)*180 : startRot + 180;
+    apply(true)}
+  scene.addEventListener('pointerup',end);scene.addEventListener('pointercancel',end);
+
+  // open
+  var audio=$('audio'), mb=$('music');
+  if(C.music){audio.src=C.music;mb.style.display='block';mb.textContent='♪ '+(C.musicLabel||'Music');
+    mb.onclick=function(){if(audio.paused){audio.play();mb.style.opacity=1}else{audio.pause();mb.style.opacity=.6}}}
+  $('openBtn').onclick=function(){$('cover').classList.add('hide');setTimeout(function(){$('cover').style.display='none'},900);
+    if(C.music)audio.play().catch(function(){});};
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

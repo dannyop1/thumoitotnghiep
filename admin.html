@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị thư mời</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:#f3f4f6;color:#111}
+header{position:sticky;top:0;z-index:5;background:#1f2937;color:#fff;padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header h1{font-size:16px;margin:0 auto 0 0}
+button{border:0;border-radius:8px;padding:9px 14px;font:600 14px system-ui;cursor:pointer;background:#e5e7eb;color:#111}
+button.p{background:#2563eb;color:#fff}button.g{background:#16a34a;color:#fff}button.d{background:#fee2e2;color:#b91c1c;padding:6px 10px}
+main{max-width:720px;margin:0 auto;padding:16px}
+fieldset{background:#fff;border:0;border-radius:14px;padding:16px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+legend{font-weight:700;padding:0 6px;float:left;width:100%;margin-bottom:10px}
+label{display:block;font-size:13px;color:#4b5563;margin:10px 0 3px}
+input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+input[type=color]{padding:2px;height:40px}
+textarea{min-height:90px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.item.s{grid-template-columns:130px 1fr auto}
+.note{font-size:13px;color:#6b7280}
+#thumb{width:90px;height:120px;border-radius:8px;background:#ddd center/cover;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚙️ Quản trị thư mời</h1>
+  <button id="prev">👁 Xem thử</button>
+  <button id="save" class="p">💾 Lưu nháp</button>
+  <button id="dl" class="g">⬇ Tải config.js</button>
+</header>
+<main>
+<p class="note">Sửa thông tin → <b>Xem thử</b> để xem ngay trên trình duyệt này. Khi ưng ý bấm <b>Tải config.js</b> rồi chép đè file <code>config.js</code> trong thư mục website và đăng lại (upload / push GitHub). Thông tin chỉ cập nhật cho khách sau khi đăng lại file.</p>
+
+<fieldset><legend>Thông tin chính</legend>
+  <label>Tên (người tốt nghiệp)</label><input data-k="name">
+  <div class="two"><div><label>Tiêu đề (vd GRADUATION 2026)</label><input data-k="pageTitle"></div>
+  <div><label>Nhãn trên cùng</label><input data-k="topLabel"></div></div>
+  <label>Dòng phụ ngoài bìa</label><input data-k="subtitle">
+  <label>Số thiệp</label><input data-k="cardNo">
+  <label>Ảnh chân dung (chọn từ máy, tự thu nhỏ) hoặc dán link ảnh</label>
+  <input type="file" id="file" accept="image/*">
+  <input data-k="photo" placeholder="https://... hoặc để trống" style="margin-top:6px">
+  <div id="thumb"></div>
+</fieldset>
+
+<fieldset><legend>Lời mời</legend>
+  <div class="two"><div><label>Dòng 1</label><input data-k="inviteLine1"></div><div><label>Dòng 2</label><input data-k="inviteLine2"></div></div>
+  <label>Dòng 3 (ngoài bìa)</label><input data-k="inviteLine3">
+  <label>Dòng ở mặt sau thiệp</label><input data-k="backText">
+  <label>Chữ nút mở thiệp</label><input data-k="openButton">
+  <label>Chữ gợi ý lật thẻ</label><input data-k="flipHint">
+  <label>Tiêu đề lời nhắn</label><input data-k="messageTitle">
+  <label>Lời nhắn</label><textarea data-k="message"></textarea>
+  <div class="two"><div><label>Lời kết</label><input data-k="signOff"></div><div><label>Ký tên</label><input data-k="signName"></div></div>
+</fieldset>
+
+<fieldset><legend>Thời gian &amp; địa điểm</legend>
+  <label>Ngày giờ bắt đầu (dùng cho đồng hồ đếm ngược)</label><input type="datetime-local" data-k="eventDate">
+  <div class="two"><div><label>Ngày hiển thị</label><input data-k="dateText"></div><div><label>Giờ hiển thị</label><input data-k="timeText"></div></div>
+  <label>Tên địa điểm</label><input data-k="venueName">
+  <label>Địa chỉ</label><input data-k="venueAddress">
+  <label>Link Google Maps</label><input data-k="mapUrl">
+  <label>Ghi chú gửi xe</label><input data-k="parkingNote">
+</fieldset>
+
+<fieldset><legend>Bãi gửi xe gần đó</legend>
+  <div id="parking"></div><button id="addP">+ Thêm bãi xe</button>
+</fieldset>
+
+<fieldset><legend>Chương trình</legend>
+  <div id="schedule"></div><button id="addS">+ Thêm mục</button>
+</fieldset>
+
+<fieldset><legend>Giao diện &amp; nhạc</legend>
+  <div class="two"><div><label>Màu nhấn</label><input type="color" data-k="accent"></div>
+  <div><label>Chân trang</label><input data-k="footer"></div></div>
+  <div class="two"><div><label>Màu nền 1</label><input type="color" data-k="bg1"></div><div><label>Màu nền 2</label><input type="color" data-k="bg2"></div></div>
+  <label>Link file nhạc (.mp3, để trống nếu không dùng)</label><input data-k="music" placeholder="music.mp3 hoặc https://...">
+  <label>Tên bài hát</label><input data-k="musicLabel">
+</fieldset>
+
+<button id="reset" class="d">Khôi phục về config.js gốc</button>
+</main>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+var KEY='inviteDraft';
+var C;
+try{C=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!C)C=JSON.parse(JSON.stringify(window.INVITE_CONFIG));
+C.parking=C.parking||[];C.schedule=C.schedule||[];
+var $=function(s){return document.querySelector(s)};
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+
+document.querySelectorAll('[data-k]').forEach(function(el){
+  el.value=C[el.dataset.k]||'';
+  el.addEventListener('input',function(){C[el.dataset.k]=el.value;if(el.dataset.k==='photo')thumb()});
+});
+function thumb(){$('#thumb').style.backgroundImage=C.photo?'url("'+C.photo+'")':'none'}thumb();
+
+$('#file').onchange=function(e){var f=e.target.files[0];if(!f)return;
+  var img=new Image(),u=URL.createObjectURL(f);
+  img.onload=function(){var m=900,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    C.photo=c.toDataURL('image/jpeg',.85);document.querySelector('[data-k=photo]').value='(ảnh đã chọn từ máy)';thumb();toast('Đã nạp ảnh')};
+  img.src=u};
+
+function list(id,arr,fields,cls){
+  var box=$('#'+id);box.innerHTML='';
+  arr.forEach(function(o,i){
+    var row=document.createElement('div');row.className='item '+(cls||'');
+    fields.forEach(function(f){var inp=document.createElement('input');inp.placeholder=f[1];inp.value=o[f[0]]||'';
+      inp.oninput=function(){o[f[0]]=inp.value};row.appendChild(inp)});
+    var d=document.createElement('button');d.className='d';d.textContent='✕';d.onclick=function(){arr.splice(i,1);list(id,arr,fields,cls)};
+    row.appendChild(d);box.appendChild(row)});
+}
+function render(){list('parking',C.parking,[['text','Tên / địa chỉ bãi xe'],['url','Link Google Maps']]);
+  list('schedule',C.schedule,[['time','07:30 – 08:00'],['text','Nội dung']],'s')}
+render();
+$('#addP').onclick=function(){C.parking.push({text:'',url:''});render()};
+$('#addS').onclick=function(){C.schedule.push({time:'',text:''});render()};
+
+function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(C));return true}catch(e){toast('Không lưu được (ảnh quá lớn?)');return false}}
+$('#save').onclick=function(){if(saveDraft())toast('Đã lưu nháp')};
+$('#prev').onclick=function(){if(saveDraft())window.open('index.html?preview=1','_blank')};
+$('#dl').onclick=function(){
+  var txt='window.INVITE_CONFIG = '+JSON.stringify(C,null,2)+';\n';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='config.js';a.click();
+  toast('Đã tải config.js')};
+$('#reset').onclick=function(){if(confirm('Xoá bản nháp và quay về config.js gốc?')){localStorage.removeItem(KEY);location.reload()}};
+</script>
+</body>
+</html>
