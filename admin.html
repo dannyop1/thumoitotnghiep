@@ -16,7 +16,7 @@ main{max-width:720px;margin:0 auto;padding:16px}
 fieldset{background:#fff;border:0;border-radius:14px;padding:16px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 legend{font-weight:700;padding:0 6px;float:left;width:100%;margin-bottom:10px}
 label{display:block;font-size:13px;color:#4b5563;margin:10px 0 3px}
-input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+input,textarea,select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
 input[type=color]{padding:2px;height:40px}
 textarea{min-height:90px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -33,9 +33,11 @@ textarea{min-height:90px}
   <h1>⚙️ Quản trị thư mời</h1>
   <button id="prev">👁 Xem thử</button>
   <button id="save" class="p">💾 Lưu nháp</button>
-  <button id="dl" class="g">⬇ Tải config.js</button>
+  <button id="pub" class="g">☁ Đăng lên web</button>
+  <button id="dl">⬇ config.js</button>
 </header>
 <main>
+<p class="note" id="apiNote"></p>
 <p class="note">Sửa thông tin → <b>Xem thử</b> để xem ngay trên trình duyệt này. Khi ưng ý bấm <b>Tải config.js</b> rồi chép đè file <code>config.js</code> trong thư mục website và đăng lại (upload / push GitHub). Thông tin chỉ cập nhật cho khách sau khi đăng lại file.</p>
 
 <fieldset><legend>Thông tin chính</legend>
@@ -78,12 +80,25 @@ textarea{min-height:90px}
   <div id="schedule"></div><button id="addS">+ Thêm mục</button>
 </fieldset>
 
-<fieldset><legend>Giao diện &amp; nhạc</legend>
+<fieldset><legend>Giao diện &amp; nền tốt nghiệp</legend>
+  <label>Chủ đề màu có sẵn</label>
+  <div id="themes" style="display:flex;gap:8px;flex-wrap:wrap"></div>
   <div class="two"><div><label>Màu nhấn</label><input type="color" data-k="accent"></div>
   <div><label>Chân trang</label><input data-k="footer"></div></div>
   <div class="two"><div><label>Màu nền 1</label><input type="color" data-k="bg1"></div><div><label>Màu nền 2</label><input type="color" data-k="bg2"></div></div>
-  <label>Link file nhạc (.mp3, để trống nếu không dùng)</label><input data-k="music" placeholder="music.mp3 hoặc https://...">
-  <label>Tên bài hát</label><input data-k="musicLabel">
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="decor" style="width:auto"> Hiệu ứng nền: mũ tốt nghiệp, confetti, ngôi sao</label>
+</fieldset>
+
+<fieldset><legend>Nhạc nền</legend>
+  <label>Chọn bài đang dùng</label>
+  <select id="musicSel"></select>
+  <audio id="aud" controls style="width:100%;margin-top:10px"></audio>
+  <label>Thêm bài từ máy tính (để nghe thử &amp; tự điền đường dẫn)</label>
+  <input type="file" id="mfile" accept="audio/*">
+  <p class="note">Sau khi chọn file, hãy chép đúng file mp3 đó vào thư mục <code>music/</code> của website rồi đăng lên cùng <code>config.js</code>.</p>
+  <label>Hoặc dán link mp3 trực tiếp</label>
+  <div class="item"><input id="murlLabel" placeholder="Tên bài"><input id="murl" placeholder="https://.../bai.mp3"><button id="addM">Thêm</button></div>
+  <div id="mlist"></div>
 </fieldset>
 
 <button id="reset" class="d">Khôi phục về config.js gốc</button>
@@ -96,6 +111,7 @@ var KEY='inviteDraft';
 var C;
 try{C=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!C)C=JSON.parse(JSON.stringify(window.INVITE_CONFIG));
+var API=(window.INVITE_CONFIG||{}).api;
 C.parking=C.parking||[];C.schedule=C.schedule||[];
 var $=function(s){return document.querySelector(s)};
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
@@ -136,6 +152,57 @@ $('#dl').onclick=function(){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='config.js';a.click();
   toast('Đã tải config.js')};
 $('#reset').onclick=function(){if(confirm('Xoá bản nháp và quay về config.js gốc?')){localStorage.removeItem(KEY);location.reload()}};
+
+/* themes */
+var THEMES=[['Navy & vàng','#d4a437','#1e3a5f','#0b1426'],['Đỏ đô','#e8b84b','#7a1f2b','#2b0a10'],['Xanh rêu','#e6c76a','#1f4d3a','#0a1f17'],['Hồng pastel','#b4475f','#e8a9b8','#8a5a78'],['Xám bạc','#c0392b','#6b7f92','#2b3644']];
+THEMES.forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.style.background='linear-gradient(135deg,'+t[2]+','+t[3]+')';b.style.color='#fff';
+  b.onclick=function(){C.accent=t[1];C.bg1=t[2];C.bg2=t[3];['accent','bg1','bg2'].forEach(function(k){document.querySelector('[data-k='+k+']').value=C[k]})};$('#themes').appendChild(b)});
+$('#decor').checked=C.decor!==false;$('#decor').onchange=function(){C.decor=this.checked};
+
+/* music */
+C.musicOptions=C.musicOptions||[];
+function musicUI(){
+  var sel=$('#musicSel');sel.innerHTML='';
+  var o0=new Option('— Không dùng nhạc —','');sel.add(o0);
+  C.musicOptions.forEach(function(m,i){sel.add(new Option(m.label+'  ('+m.url+')',m.url))});
+  if(C.music&&!C.musicOptions.some(function(m){return m.url===C.music})){C.musicOptions.push({label:C.musicLabel||'Nhạc',url:C.music});return musicUI()}
+  sel.value=C.music||'';
+  var box=$('#mlist');box.innerHTML='';
+  C.musicOptions.forEach(function(m,i){var r=document.createElement('div');r.className='item';
+    var a=document.createElement('input');a.value=m.label;a.oninput=function(){m.label=a.value;if(C.music===m.url)C.musicLabel=m.label};
+    var b=document.createElement('input');b.value=m.url;b.readOnly=true;
+    var d=document.createElement('button');d.className='d';d.textContent='✕';d.onclick=function(){C.musicOptions.splice(i,1);if(C.music===m.url){C.music='';C.musicLabel=''}musicUI()};
+    r.append(a,b,d);box.appendChild(r)});
+  $('#aud').src=C.music||'';
+}
+$('#musicSel').onchange=function(){C.music=this.value;var m=C.musicOptions.filter(function(x){return x.url===C.music})[0];C.musicLabel=m?m.label:'';$('#aud').src=C.music;if(C.music)$('#aud').play().catch(function(){})};
+$('#mfile').onchange=function(e){var f=e.target.files[0];if(!f)return;
+  var url='music/'+f.name.replace(/\s+/g,'-');
+  C.musicOptions.push({label:f.name.replace(/\.[^.]+$/,''),url:url});C.music=url;C.musicLabel=C.musicOptions[C.musicOptions.length-1].label;
+  musicUI();$('#aud').src=URL.createObjectURL(f);$('#aud').play().catch(function(){});toast('Nhớ chép file vào thư mục music/')};
+$('#addM').onclick=function(){var u=$('#murl').value.trim();if(!u)return;C.musicOptions.push({label:$('#murlLabel').value||'Nhạc',url:u});$('#murl').value='';$('#murlLabel').value='';musicUI()};
+musicUI();
+
+/* mockapi */
+$('#apiNote').innerHTML=API?'☁ Kết nối API: <code>'+API+'</code>. Bấm <b>Đăng lên web</b> để khách thấy ngay, không cần đăng lại file.':'Chưa cấu hình API.';
+function shrinkPhoto(){return new Promise(function(res){
+  if(!C.photo||C.photo.indexOf('data:')!==0)return res();
+  var img=new Image();img.onload=function(){var s=Math.min(1,520/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);C.photo=c.toDataURL('image/jpeg',.7);res()};img.src=C.photo})}
+function pub(){
+  if(!API)return toast('Chưa có API');
+  var btn=$('#pub');btn.disabled=true;btn.textContent='Đang đăng...';
+  shrinkPhoto().then(function(){
+    var body=JSON.stringify({data:JSON.stringify(C)}),h={'Content-Type':'application/json'};
+    return fetch(API).then(function(r){
+      if(!r.ok)throw new Error(r.status===404?'Chưa tạo resource "config" trên mockapi.io':'Lỗi '+r.status);return r.json()}).then(function(list){
+      var rec=Array.isArray(list)&&list.length?list[list.length-1]:null;
+      return rec?fetch(API+'/'+rec.id,{method:'PUT',headers:h,body:body}):fetch(API,{method:'POST',headers:h,body:body})})
+  }).then(function(r){if(!r.ok)throw new Error('Lỗi '+r.status+' khi lưu');saveDraft();toast('Đã đăng lên web ✔')})
+  .catch(function(e){alert('Không đăng được: '+e.message)})
+  .finally(function(){btn.disabled=false;btn.textContent='☁ Đăng lên web'});
+}
+$('#pub').onclick=pub;
 </script>
 </body>
 </html>

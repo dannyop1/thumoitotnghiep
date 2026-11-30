@@ -6,7 +6,7 @@
 <title>Thư mời tốt nghiệp</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#c0392b;--bg1:#6b7f92;--bg2:#2b3644;--ink:#181a1f}
+:root{--accent:#d4a437;--bg1:#1e3a5f;--bg2:#0b1426;--ink:#181a1f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body{background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));background-attachment:fixed}
@@ -14,9 +14,24 @@ body{background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));backgro
 .serif{font-family:'Playfair Display',Georgia,serif}.script{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
 .small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
 
+/* decor background */
+#deco{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#deco::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 20% 15%,rgba(255,220,150,.18),transparent 40%),
+ radial-gradient(circle at 85% 80%,rgba(255,255,255,.10),transparent 45%)}
+#deco i{position:absolute;display:block;will-change:transform;opacity:0}
+#deco .cf{animation:fall linear infinite}
+#deco .cap{animation:float ease-in-out infinite}
+#deco .st{animation:twinkle ease-in-out infinite}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}8%{opacity:.9}92%{opacity:.9}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r0));opacity:.5}50%{transform:translateY(-26px) rotate(calc(var(--r0) + 14deg));opacity:.8}}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
+.wrap{position:relative;z-index:2}
+body.locked .wrap{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#deco i{animation:none!important;opacity:.4}}
 /* cover */
 #cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
- background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));transition:opacity .8s,transform .8s}
+ background:transparent;transition:opacity .8s,transform .8s}
 #cover.hide{opacity:0;transform:scale(1.05);pointer-events:none}
 #cover h1{font-size:34px;line-height:1.2;margin:18px 0 10px;font-weight:600}
 #cover .line{font-size:26px;margin:2px 0}
@@ -62,7 +77,8 @@ footer{text-align:center;padding:10px 0 60px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="deco"></div>
 <div id="cover">
   <div class="small" id="topLabel"></div>
   <h1 class="serif" id="coverName"></h1>
@@ -129,11 +145,7 @@ footer{text-align:center;padding:10px 0 60px}
 
 <script src="config.js"></script>
 <script>
-(function(){
-  var C = window.INVITE_CONFIG || {};
-  if (location.search.indexOf('preview=1')>-1) {
-    try { var d = localStorage.getItem('inviteDraft'); if (d) C = JSON.parse(d); } catch(e){}
-  }
+function boot(C){
   var $ = function(id){return document.getElementById(id)};
   var t = function(id,v){ $(id).textContent = v||'' };
   var r = document.documentElement.style;
@@ -171,16 +183,52 @@ footer{text-align:center;padding:10px 0 60px}
     apply(true)}
   scene.addEventListener('pointerup',end);scene.addEventListener('pointercancel',end);
 
+
+  // decorative background
+  (function(){
+    var box=$('deco'); if(C.decor===false) return;
+    var gold=['#f1d9b5','#e8b84b','#ffd77a','#ffffff',C.accent||'#c0392b'];
+    var cap=function(c){return "url(\"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 10 2 25l30 15 30-15z" fill="'+c+'"/><path d="M14 34v12c0 4 8 8 18 8s18-4 18-8V34l-18 9z" fill="'+c+'" opacity=".8"/><path d="M58 27v19" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="48" r="3.5" fill="'+c+'"/></svg>')+"\")"};
+    function rnd(a,b){return a+Math.random()*(b-a)}
+    function mk(cls,w,h,x,y,css){var e=document.createElement('i');e.className=cls;e.style.cssText='left:'+x+'%;'+(y!=null?'top:'+y+'%;':'top:0;')+'width:'+w+'px;height:'+h+'px;'+css;box.appendChild(e);return e}
+    var n=window.innerWidth<500?22:36, i, c;
+    for(i=0;i<n;i++){ c=gold[i%gold.length];
+      mk('cf',rnd(5,9),rnd(9,15),rnd(0,100),null,'background:'+c+';border-radius:'+(i%3?'1px':'50%')+';--dx:'+rnd(-60,60)+'px;--rot:'+rnd(360,1080)+'deg;animation-duration:'+rnd(9,18)+'s;animation-delay:-'+rnd(0,18)+'s');
+    }
+    for(i=0;i<7;i++){ var sz=rnd(34,60);
+      mk('cap',sz,sz,rnd(2,90),rnd(4,90),'background:'+cap(i%2?'#f1d9b5':'#e8b84b')+' center/contain no-repeat;--r0:'+rnd(-35,35)+'deg;animation-duration:'+rnd(5,9)+'s;animation-delay:-'+rnd(0,6)+'s');
+    }
+    for(i=0;i<16;i++){ var s2=rnd(6,14);
+      var st=mk('st',s2,s2,rnd(0,98),rnd(0,98),'background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation-duration:'+rnd(2.5,5)+'s;animation-delay:-'+rnd(0,5)+'s');
+    }
+  })();
+
   // open
   var audio=$('audio'), mb=$('music');
   if(C.music){audio.src=C.music;mb.style.display='block';mb.textContent='♪ '+(C.musicLabel||'Music');
     mb.onclick=function(){if(audio.paused){audio.play();mb.style.opacity=1}else{audio.pause();mb.style.opacity=.6}}}
-  $('openBtn').onclick=function(){$('cover').classList.add('hide');setTimeout(function(){$('cover').style.display='none'},900);
+  $('openBtn').onclick=function(){document.body.classList.remove('locked');$('cover').classList.add('hide');setTimeout(function(){$('cover').style.display='none'},900);
     if(C.music)audio.play().catch(function(){});};
 
   // reveal on scroll
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}
+(function(){
+  var base = window.INVITE_CONFIG || {}, done=false;
+  function go(c){ if(done)return; done=true; boot(c); }
+  if (location.search.indexOf('preview=1')>-1) {
+    try { var d = localStorage.getItem('inviteDraft'); if (d) return go(JSON.parse(d)); } catch(e){}
+    return go(base);
+  }
+  if (!base.api) return go(base);
+  var timer=setTimeout(function(){go(base)},4000);
+  fetch(base.api).then(function(r){return r.json()}).then(function(list){
+    var rec = Array.isArray(list) && list.length ? list[list.length-1] : null;
+    var remote = rec && rec.data ? (typeof rec.data==='string'?JSON.parse(rec.data):rec.data) : null;
+    clearTimeout(timer);
+    go(remote ? Object.assign({}, base, remote) : base);
+  }).catch(function(){ clearTimeout(timer); go(base); });
 })();
 </script>
 </body>

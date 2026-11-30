@@ -1,6 +1,7 @@
 window.INVITE_CONFIG = {
+  "api": "https://6b0d355b895470b8a15fc8c1.mockapi.io/config",
   "pageTitle": "GRADUATION 2026",
-  "name": "Nguyễn Thuỵ Yến Vy",
+  "name": "Nguyen Duong Thuy Duong",
   "topLabel": "SWIM · BTS",
   "subtitle": "GRADUATION 2026 · HCMC UAH",
   "inviteLine1": "Cordially Inviting",
@@ -11,10 +12,10 @@ window.INVITE_CONFIG = {
   "cardNo": "NO. 2026-GRAD",
   "flipHint": "Tap card to flip",
   "backText": "To join the graduation celebration of",
-  "messageTitle": "To the Special People in Vy's Life!",
+  "messageTitle": "To the Special People in Duong's Life!",
   "message": "You are warmly invited to join me in celebrating my graduation. It would mean so much to have you by my side as I mark this special milestone and create more beautiful memories together.",
   "signOff": "With love,",
-  "signName": "Yến Vy",
+  "signName": "Thuy Duong",
   "eventDate": "2026-12-03T07:30",
   "dateText": "Thursday, Dec 3, 2026",
   "timeText": "07:30 AM – 12:00 PM",
@@ -33,8 +34,10 @@ window.INVITE_CONFIG = {
   ],
   "footer": "GRADUATION 2026 · HCMC UNIVERSITY OF ARCHITECTURE",
   "music": "",
+  "musicOptions": [],
   "musicLabel": "SWIM · BTS",
-  "accent": "#c0392b",
-  "bg1": "#6b7f92",
-  "bg2": "#2b3644"
+  "accent": "#d4a437",
+  "bg1": "#1e3a5f",
+  "bg2": "#0b1426",
+  "decor": true
 };
