@@ -14,6 +14,20 @@ body{background:radial-gradient(circle at 50% 20%,var(--bg1),var(--bg2));backgro
 .serif{font-family:'Playfair Display',Georgia,serif}.script{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
 .small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
 
+#deco{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#deco .corner{position:absolute;animation:sway 7s ease-in-out infinite}
+#deco i,#deco .cap{position:absolute;display:block;will-change:transform}
+#deco i{opacity:0}
+#deco .cf{top:0;animation:fall linear infinite}
+#deco .st{background:#e9b200;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle ease-in-out infinite}
+#deco .cap{animation:float ease-in-out infinite;opacity:.6}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}8%{opacity:.85}92%{opacity:.85}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r0))}50%{transform:translateY(-18px) rotate(calc(var(--r0) + 12deg))}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+#cover .cpw{position:relative;width:240px;height:240px;margin:-10px 0 6px;display:flex;align-items:center;justify-content:center}
+#cover #laurel{position:absolute;inset:0}
+#cover .laurel{position:absolute;inset:0}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wrap{position:relative;z-index:2}
 body.locked .wrap{visibility:hidden}
@@ -21,8 +35,8 @@ body.locked .wrap{visibility:hidden}
 #cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
  background:transparent;transition:opacity .8s,transform .8s}
 #cover.hide{opacity:0;transform:scale(1.05);pointer-events:none}
-#cover .cp{width:150px;height:150px;border-radius:50%;border:4px solid #fff;outline:2px solid var(--accent);box-shadow:0 14px 34px -12px rgba(30,30,60,.5);background:#e8e2d6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:6px}
-#cover h1{font-size:32px;line-height:1.2;margin:14px 0 10px;font-weight:600}
+#cover .cp{position:relative;width:176px;height:176px;border-radius:50%;border:4px solid #fff;outline:2px solid var(--accent);box-shadow:0 14px 34px -12px rgba(30,30,60,.5);background:#e8e2d6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:6px}
+#cover h1{font-size:32px;line-height:1.2;margin:14px 0 10px;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden}
 #cover .line{font-size:26px;margin:2px 0}
 #cover button{margin-top:34px;padding:14px 30px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:600 14px Inter;letter-spacing:.08em;box-shadow:0 8px 20px -8px var(--accent)}
 #cover button:active{transform:scale(.97)}
@@ -33,9 +47,9 @@ body.locked .wrap{visibility:hidden}
 .card{width:100%;height:100%;position:relative;transform-style:preserve-3d;cursor:grab}
 .face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
  box-shadow:0 24px 50px -16px rgba(30,30,60,.45),inset 0 1px 1px rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.7)}
-.front{background:linear-gradient(160deg,#f8f4ee,#e9dfd1);color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 22px}
-.front .ph{flex:1;width:100%;margin:14px 0;border-radius:14px;background:linear-gradient(160deg,#cfd8e0,#9fb0bf) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:64px}
-.front .nm{font-size:24px;font-weight:600;line-height:1.2}
+.front{background:linear-gradient(160deg,#f8f4ee,#e9dfd1);color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 12px 14px}
+.front .ph{flex:1;width:100%;margin:8px 0 10px;border-radius:14px;background:linear-gradient(160deg,#cfd8e0,#9fb0bf) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:64px}
+.front .nm{font-size:22px;font-weight:600;line-height:1.2;white-space:nowrap;width:100%;overflow:hidden}
 .front .yr{color:var(--accent);font-size:11px;letter-spacing:.35em}
 .back{color:#fff;transform:rotateY(180deg);background:linear-gradient(160deg,#1f2a37,#38485a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
 .back .l1{font-size:30px}.back .l2{font-size:22px;margin:6px 0 20px;color:#f1d9b5}.back .l3{font-size:14px;opacity:.85;line-height:1.5}
@@ -67,9 +81,10 @@ footer{text-align:center;padding:10px 0 60px}
 </style>
 </head>
 <body class="locked">
+<div id="deco"></div>
 <canvas id="fx"></canvas>
 <div id="cover">
-  <div class="cp" id="coverPhoto"></div>
+  <div class="cpw"><div id="laurel"></div><div class="cp" id="coverPhoto"></div></div>
   <div class="small" id="topLabel"></div>
   <h1 class="serif" id="coverName"></h1>
   <div class="small" id="subtitle"></div>
@@ -143,7 +158,7 @@ function boot(C){
   document.title = (C.pageTitle||'Graduation') + ' — ' + (C.name||'');
   t('topLabel',C.topLabel); t('coverName',C.name); t('subtitle',C.subtitle);
   t('i1',C.inviteLine1); t('i2',C.inviteLine2); t('i3',C.inviteLine3); t('openBtn',C.openButton);
-  t('cardNo',(C.cardNo||'')+' '+(C.name||'')); t('frYear',C.pageTitle); t('frName',C.name);
+  t('cardNo',C.cardNo); t('frYear',C.pageTitle); t('frName',C.name);
   t('b1',C.inviteLine1); t('b2',C.inviteLine2); t('b3',C.backText); t('bName',C.name);
   t('hint',(C.flipHint||'Tap card to flip')+' · Swipe to rotate');
   if (C.photo) $('ph').style.backgroundImage = 'url("'+C.photo.replace(/"/g,'%22')+'")'; else $('ph').textContent='🎓';
@@ -173,6 +188,80 @@ function boot(C){
     apply(true)}
   scene.addEventListener('pointerup',end);scene.addEventListener('pointercancel',end);
 
+
+  // graduation decorations: flowers, caps, laurel, confetti
+  (function(){
+    var NS='http://www.w3.org/2000/svg', deco=$('deco');
+    var R=function(a,b){return a+Math.random()*(b-a)};
+    var petals=['#f48fb1','#f8bbd0','#ffb38a','#c9a8ff','#ffd54f','#ffffff','#ff8fa3'];
+    var greens=['#6fae7a','#4f9a6b','#8cc08a'];
+    function flower(x,y,r,col,n){
+      var g='<g transform="translate('+x+' '+y+') rotate('+R(0,72)+')">';
+      for(var k=0;k<n;k++) g+='<ellipse cx="0" cy="'+(-r*.58)+'" rx="'+(r*.4)+'" ry="'+(r*.64)+'" fill="'+col+'" stroke="rgba(120,60,80,.18)" stroke-width=".8" transform="rotate('+(k*360/n)+')"/>';
+      return g+'<circle r="'+(r*.3)+'" fill="#f6c445" stroke="#d99a1a" stroke-width="1"/></g>';
+    }
+    function leaf(x,y,len,rot,col){
+      return '<path d="M0 0C'+len*.25+' '+(-len*.3)+' '+len*.75+' '+(-len*.3)+' '+len+' 0C'+len*.75+' '+len*.3+' '+len*.25+' '+len*.3+' 0 0Z" fill="'+col+'" transform="translate('+x+' '+y+') rotate('+rot+')"/>';
+    }
+    function cluster(seed){
+      var s='<svg xmlns="'+NS+'" viewBox="0 0 220 220" width="100%" height="100%">', i;
+      for(i=0;i<16;i++){ var a=R(0,90)*Math.PI/180, d=R(30,175);
+        s+=leaf(Math.cos(a)*d*.55,Math.sin(a)*d*.55,R(40,70),R(5,85),greens[i%3]); }
+      for(i=0;i<9;i++){ var a2=(8+i*10)*Math.PI/180, d2=R(35,150);
+        s+=flower(Math.cos(a2)*d2+8,Math.sin(a2)*d2+8,R(13,26),petals[(i+seed)%petals.length],i%3==0?8:5); }
+      for(i=0;i<6;i++){ var a3=R(5,85)*Math.PI/180,d3=R(60,170);
+        s+='<circle cx="'+Math.cos(a3)*d3+'" cy="'+Math.sin(a3)*d3+'" r="'+R(2.5,4.5)+'" fill="'+petals[i%3==0?4:(i%2?0:3)]+'"/>'; }
+      return s+'</svg>';
+    }
+    function corner(css,flip,seed,size,delay){
+      var d=document.createElement('div'); d.className='corner';
+      d.style.cssText=css+'width:'+size+'px;height:'+size+'px;transform-origin:'+(flip.indexOf('x')<0?'0':'100%')+' '+(flip.indexOf('y')<0?'0':'100%')+';animation-delay:'+delay+'s';
+      d.innerHTML='<div style="width:100%;height:100%;transform:scale('+(flip.indexOf('x')>=0?-1:1)+','+(flip.indexOf('y')>=0?-1:1)+')">'+cluster(seed)+'</div>';
+      deco.appendChild(d);
+    }
+    var big=window.innerWidth<500?170:230, sm=window.innerWidth<500?130:180;
+    corner('top:0;left:0;','',0,big,0);
+    corner('top:0;right:0;','x',3,sm,-2);
+    corner('bottom:0;left:0;','y',5,sm,-4);
+    corner('bottom:0;right:0;','xy',2,big,-1);
+
+    // graduation caps
+    function capSvg(c,t){return '<svg xmlns="'+NS+'" viewBox="0 0 64 64" width="100%" height="100%"><path d="M32 10 2 25l30 15 30-15z" fill="'+c+'"/><path d="M14 34v12c0 4 8 8 18 8s18-4 18-8V34l-18 9z" fill="'+c+'" opacity=".82"/><path d="M57 27v19" stroke="'+t+'" stroke-width="3" stroke-linecap="round"/><circle cx="57" cy="48" r="3.6" fill="'+t+'"/></svg>'}
+    var spots=[[6,22],[84,16],[10,52],[88,46],[5,80],[78,78],[46,6],[52,92]];
+    spots.forEach(function(p,i){
+      var sz=R(34,52), e=document.createElement('div'); e.className='cap';
+      e.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+sz+'px;height:'+sz+'px;--r0:'+R(-28,28)+'deg;animation-duration:'+R(5,8)+'s;animation-delay:-'+R(0,6)+'s';
+      e.innerHTML=capSvg(i%2?'#1f2a44':'#b8860b','#d4a437'); deco.appendChild(e);
+    });
+    // diplomas / sparkles / confetti
+    var cols=['#e63946','#f4a261','#e9b200','#2a9d8f','#3a86ff','#8338ec','#ff4d9d'];
+    var n=window.innerWidth<500?18:30,i;
+    for(i=0;i<n;i++){
+      var c=document.createElement('i'); c.className='cf';
+      c.style.cssText='left:'+R(0,100)+'%;width:'+R(5,9)+'px;height:'+R(9,14)+'px;background:'+cols[i%cols.length]+';border-radius:'+(i%3?'1px':'50%')+';--dx:'+R(-60,60)+'px;--rot:'+R(360,1000)+'deg;animation-duration:'+R(10,19)+'s;animation-delay:-'+R(0,19)+'s';
+      deco.appendChild(c);
+    }
+    for(i=0;i<14;i++){
+      var st=document.createElement('i'); st.className='st'; var z=R(8,16);
+      st.style.cssText='left:'+R(2,96)+'%;top:'+R(2,96)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+R(2.5,5)+'s;animation-delay:-'+R(0,5)+'s';
+      deco.appendChild(st);
+    }
+
+    // laurel around cover photo
+    var L='<svg xmlns="'+NS+'" viewBox="0 0 240 240" width="240" height="240" class="laurel">', k;
+    for(k=0;k<11;k++){
+      var th=(95+k*14)*Math.PI/180, x=120+104*Math.cos(th), y=120+104*Math.sin(th), rot=(95+k*14)+90;
+      var lf=function(sx){return '<path d="M0 0C6 -10 20 -10 28 0C20 10 6 10 0 0Z" fill="'+greens[k%3]+'" transform="translate('+(sx<0?240-x:x)+' '+y+') '+(sx<0?'scale(-1 1) ':'')+'rotate('+rot+')"/>'};
+      L+=lf(1)+lf(-1);
+    }
+    L+='<circle cx="120" cy="226" r="5" fill="#d4a437"/></svg>';
+    $('laurel').innerHTML=L;
+
+    // fit long names on one line
+    function fit(el,max,min){ el.style.fontSize=max+'px'; var s=max; while(el.scrollWidth>el.clientWidth+1&&s>min){s--;el.style.fontSize=s+'px'} }
+    function fitAll(){fit($('coverName'),32,15);fit($('frName'),22,12)}
+    fitAll(); addEventListener('resize',fitAll); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+  })();
 
   // cover photo
   var cp = C.coverPhoto || C.photo;
