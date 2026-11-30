@@ -158,19 +158,19 @@ footer{text-align:center;padding:10px 0 60px}
 
   <section class="glass reveal">
     <div class="count">
-      <div><b id="cd">00</b><span>Days</span></div><div><b id="ch">00</b><span>Hours</span></div>
-      <div><b id="cm">00</b><span>Mins</span></div><div><b id="cs">00</b><span>Secs</span></div>
+      <div><b id="cd">00</b><span>Ngày</span></div><div><b id="ch">00</b><span>Giờ</span></div>
+      <div><b id="cm">00</b><span>Phút</span></div><div><b id="cs">00</b><span>Giây</span></div>
     </div>
   </section>
 
   <section class="glass reveal">
-    <div class="row"><div class="small">Date &amp; Time</div><p class="serif" style="font-size:19px;margin-top:6px" id="dText"></p><p id="tText" style="opacity:.85"></p></div>
-    <div class="row"><div class="small">Venue</div><p class="serif" style="font-size:18px;margin-top:6px" id="vName"></p><p id="vAddr" style="opacity:.85"></p><a class="btn" id="mapBtn" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
-    <div class="row park"><div class="small">Parking</div><p id="pNote" style="margin-top:6px;opacity:.85"></p><div id="pList"></div></div>
+    <div class="row"><div class="small">Ngày &amp; Giờ</div><p class="serif" style="font-size:19px;margin-top:6px" id="dText"></p><p id="tText" style="opacity:.85"></p></div>
+    <div class="row"><div class="small">Địa điểm</div><p class="serif" style="font-size:18px;margin-top:6px" id="vName"></p><p id="vAddr" style="opacity:.85"></p><a class="btn" id="mapBtn" target="_blank" rel="noopener">Mở Google Maps ↗</a></div>
+    <div class="row park"><div class="small">Gửi xe</div><p id="pNote" style="margin-top:6px;opacity:.85"></p><div id="pList"></div></div>
   </section>
 
   <section class="glass reveal">
-    <div class="small" style="margin-bottom:10px">Schedule</div>
+    <div class="small" style="margin-bottom:10px">Chương trình</div>
     <div id="sched"></div>
   </section>
 
@@ -191,7 +191,7 @@ function boot(C){
   t('i1',C.inviteLine1); t('i2',C.inviteLine2); t('i3',C.inviteLine3); t('openBtn',C.openButton);
   t('cardNo',C.cardNo); t('frYear',C.pageTitle); t('frName',C.name);
   t('b1',C.inviteLine1); t('b2',C.inviteLine2); t('b3',C.backText); t('bName',C.name);
-  t('hint',(C.flipHint||'Tap card to flip')+' · Swipe to rotate');
+  t('hint',(C.flipHint||'Chạm vào thẻ để lật')+' · Vuốt ngang để xoay');
   if (C.photo) $('ph').style.backgroundImage = 'url("'+C.photo.replace(/"/g,'%22')+'")'; else $('ph').textContent='🎓';
   t('mTitle',C.messageTitle); t('mBody',C.message); t('sOff',C.signOff); t('sName',C.signName);
   t('dText',C.dateText); t('tText',C.timeText); t('vName',C.venueName); t('vAddr',C.venueAddress);
