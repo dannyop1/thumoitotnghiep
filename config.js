@@ -9,6 +9,7 @@ window.INVITE_CONFIG = {
   "inviteLine3": "To celebrate the graduation of",
   "openButton": "Open Invitation →",
   "photo": "",
+  "coverPhoto": "",
   "cardNo": "NO. 2026-GRAD",
   "flipHint": "Tap card to flip",
   "backText": "To join the graduation celebration of",
@@ -36,8 +37,8 @@ window.INVITE_CONFIG = {
   "music": "",
   "musicOptions": [],
   "musicLabel": "SWIM · BTS",
-  "accent": "#d4a437",
-  "bg1": "#1e3a5f",
-  "bg2": "#0b1426",
+  "accent": "#b8860b",
+  "bg1": "#ffffff",
+  "bg2": "#f4efe6",
   "decor": true
 };
