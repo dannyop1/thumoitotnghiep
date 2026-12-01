@@ -55,5 +55,6 @@ window.INVITE_CONFIG = {
   "accent": "#c62828",
   "bg1": "#ffffff",
   "bg2": "#fdeeee",
+  "bgImage": "bg.jpg",
   "decor": true
 };
