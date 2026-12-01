@@ -112,11 +112,12 @@ textarea{min-height:90px}
   <label>Chọn bài đang dùng</label>
   <select id="musicSel"></select>
   <audio id="aud" controls style="width:100%;margin-top:10px"></audio>
+  <iframe id="ytprev" style="display:none;width:100%;height:200px;border:0;border-radius:10px;margin-top:10px" allow="autoplay; encrypted-media" allowfullscreen></iframe>
   <label>Thêm bài từ máy tính (để nghe thử &amp; tự điền đường dẫn)</label>
   <input type="file" id="mfile" accept="audio/*">
   <p class="note">Sau khi chọn file, hãy chép đúng file mp3 đó vào thư mục <code>music/</code> của website rồi đăng lên cùng <code>config.js</code>.</p>
-  <label>Hoặc dán link mp3 trực tiếp</label>
-  <div class="item"><input id="murlLabel" placeholder="Tên bài"><input id="murl" placeholder="https://.../bai.mp3"><button id="addM">Thêm</button></div>
+  <label>Hoặc dán link YouTube / link mp3 trực tiếp</label>
+  <div class="item"><input id="murlLabel" placeholder="Tên bài"><input id="murl" placeholder="https://www.youtube.com/watch?v=... hoặc https://.../bai.mp3"><button id="addM">Thêm</button></div>
   <div id="mlist"></div>
 </div>
 
@@ -124,7 +125,7 @@ textarea{min-height:90px}
 </main>
 <div id="toast"></div>
 
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script>
 function adminInit(){
 var KEY='inviteDraft';
@@ -195,9 +196,13 @@ function musicUI(){
     var b=document.createElement('input');b.value=m.url;b.readOnly=true;
     var d=document.createElement('button');d.className='d';d.textContent='✕';d.onclick=function(){C.musicOptions.splice(i,1);if(C.music===m.url){C.music='';C.musicLabel=''}musicUI()};
     r.append(a,b,d);box.appendChild(r)});
-  $('#aud').src=C.music||'';
+  setPrev();
 }
-$('#musicSel').onchange=function(){C.music=this.value;var m=C.musicOptions.filter(function(x){return x.url===C.music})[0];C.musicLabel=m?m.label:'';$('#aud').src=C.music;if(C.music)$('#aud').play().catch(function(){})};
+function ytIdOf(u){var m=(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);return m&&m[1]}
+function setPrev(play){var id=ytIdOf(C.music);$('#ytprev').style.display=id?'block':'none';$('#aud').style.display=id?'none':'block';
+  if(id){$('#ytprev').src='https://www.youtube.com/embed/'+id}else{$('#ytprev').src='about:blank';$('#aud').src=C.music||''}}
+
+$('#musicSel').onchange=function(){C.music=this.value;var m=C.musicOptions.filter(function(x){return x.url===C.music})[0];C.musicLabel=m?m.label:'';setPrev();if(C.music&&!ytIdOf(C.music))$('#aud').play().catch(function(){})};
 $('#mfile').onchange=function(e){var f=e.target.files[0];if(!f)return;
   var url='music/'+f.name.replace(/\s+/g,'-');
   C.musicOptions.push({label:f.name.replace(/\.[^.]+$/,''),url:url});C.music=url;C.musicLabel=C.musicOptions[C.musicOptions.length-1].label;

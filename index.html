@@ -186,7 +186,7 @@ footer{text-align:center;padding:10px 0 60px}
 <button id="music"></button>
 <audio id="audio" loop></audio>
 
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script>
 function boot(C){
   var $ = function(id){return document.getElementById(id)};
@@ -361,14 +361,32 @@ function boot(C){
   })();
 
   // open
-  var audio=$('audio'), mb=$('music');
-  if(C.music){audio.src=C.music;mb.style.display='block';mb.textContent='♪ '+(C.musicLabel||'Music');
-    mb.onclick=function(){if(audio.paused){audio.play();mb.style.opacity=1}else{audio.pause();mb.style.opacity=.6}}}
+  var audio=$('audio'), mb=$('music'), yt=null, ytReady=false, wantPlay=false, ytId=null;
+  var ym=(C.music||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+  if(ym) ytId=ym[1];
+  function setLabel(on){mb.textContent=(on?'♪ ':'🔇 ')+(C.musicLabel||'Music')}
+  if(C.music){
+    mb.style.display='block'; setLabel(true);
+    if(ytId){
+      var box=document.createElement('div');box.id='ytbox';box.style.cssText='position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01;overflow:hidden;pointer-events:none;z-index:-1';
+      box.innerHTML='<div id="ytp"></div>';document.body.appendChild(box);
+      window.onYouTubeIframeAPIReady=function(){
+        yt=new YT.Player('ytp',{width:200,height:200,videoId:ytId,playerVars:{controls:0,loop:1,playlist:ytId,playsinline:1,rel:0,modestbranding:1,disablekb:1},
+          events:{onReady:function(){ytReady=true;if(wantPlay){yt.unMute();yt.playVideo()}},
+                  onStateChange:function(e){ if(e.data===0)yt.playVideo(); setLabel(e.data!==2&&e.data!==-1&&e.data!==5)}}});
+      };
+      var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+      mb.onclick=function(){ if(!ytReady)return; var st=yt.getPlayerState(); if(st===1){yt.pauseVideo();setLabel(false)}else{yt.unMute();yt.playVideo();setLabel(true)} };
+    } else {
+      audio.src=C.music;
+      mb.onclick=function(){if(audio.paused){audio.play();setLabel(true)}else{audio.pause();setLabel(false)}};
+    }
+  }
   t('ltA',C.inviteLine1); t('ltN',C.name);
   var opened=false;
   $('openBtn').onclick=function(){
     if(opened)return; opened=true;
-    var cv=$('cover'); if(C.music)audio.play().catch(function(){});
+    var cv=$('cover'); if(C.music){ if(ytId){ wantPlay=true; if(ytReady){yt.unMute();yt.playVideo()} } else audio.play().catch(function(){}); }
     cv.classList.add('opening');
     setTimeout(function(){cv.classList.add('open')},900);
     setTimeout(function(){document.body.classList.remove('locked');cv.classList.add('zoom')},2500);
