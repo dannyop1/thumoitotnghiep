@@ -108,24 +108,11 @@ textarea{min-height:90px}
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="decor" style="width:auto"> Hiệu ứng nền: pháo hoa, mũ tốt nghiệp, confetti</label>
 </div>
 
-<div class="card"><div class="lg">Nhạc nền</div>
-  <label>Chọn bài đang dùng</label>
-  <select id="musicSel"></select>
-  <audio id="aud" controls style="width:100%;margin-top:10px"></audio>
-  <iframe id="ytprev" style="display:none;width:100%;height:200px;border:0;border-radius:10px;margin-top:10px" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  <label>Thêm bài từ máy tính (để nghe thử &amp; tự điền đường dẫn)</label>
-  <input type="file" id="mfile" accept="audio/*">
-  <p class="note">Sau khi chọn file, hãy chép đúng file mp3 đó vào thư mục <code>music/</code> của website rồi đăng lên cùng <code>config.js</code>.</p>
-  <label>Hoặc dán link YouTube / link mp3 trực tiếp</label>
-  <div class="item"><input id="murlLabel" placeholder="Tên bài"><input id="murl" placeholder="https://www.youtube.com/watch?v=... hoặc https://.../bai.mp3"><button id="addM">Thêm</button></div>
-  <div id="mlist"></div>
-</div>
-
 <button id="reset" class="d">Khôi phục về config.js gốc</button>
 </main>
 <div id="toast"></div>
 
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 <script>
 function adminInit(){
 var KEY='inviteDraft';
@@ -182,33 +169,7 @@ THEMES.forEach(function(t){var b=document.createElement('button');b.textContent=
 $('#decor').checked=C.decor!==false;$('#decor').onchange=function(){C.decor=this.checked};
 $('#bgdef').onclick=function(){C.bgImage='bg.jpg';document.querySelector('[data-k=bgImage]').value='bg.jpg';thumb()};
 
-/* music */
-C.musicOptions=C.musicOptions||[];
-function musicUI(){
-  var sel=$('#musicSel');sel.innerHTML='';
-  var o0=new Option('— Không dùng nhạc —','');sel.add(o0);
-  C.musicOptions.forEach(function(m,i){sel.add(new Option(m.label+'  ('+m.url+')',m.url))});
-  if(C.music&&!C.musicOptions.some(function(m){return m.url===C.music})){C.musicOptions.push({label:C.musicLabel||'Nhạc',url:C.music});return musicUI()}
-  sel.value=C.music||'';
-  var box=$('#mlist');box.innerHTML='';
-  C.musicOptions.forEach(function(m,i){var r=document.createElement('div');r.className='item';
-    var a=document.createElement('input');a.value=m.label;a.oninput=function(){m.label=a.value;if(C.music===m.url)C.musicLabel=m.label};
-    var b=document.createElement('input');b.value=m.url;b.readOnly=true;
-    var d=document.createElement('button');d.className='d';d.textContent='✕';d.onclick=function(){C.musicOptions.splice(i,1);if(C.music===m.url){C.music='';C.musicLabel=''}musicUI()};
-    r.append(a,b,d);box.appendChild(r)});
-  setPrev();
-}
-function ytIdOf(u){var m=(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);return m&&m[1]}
-function setPrev(play){var id=ytIdOf(C.music);$('#ytprev').style.display=id?'block':'none';$('#aud').style.display=id?'none':'block';
-  if(id){$('#ytprev').src='https://www.youtube.com/embed/'+id}else{$('#ytprev').src='about:blank';$('#aud').src=C.music||''}}
 
-$('#musicSel').onchange=function(){C.music=this.value;var m=C.musicOptions.filter(function(x){return x.url===C.music})[0];C.musicLabel=m?m.label:'';setPrev();if(C.music&&!ytIdOf(C.music))$('#aud').play().catch(function(){})};
-$('#mfile').onchange=function(e){var f=e.target.files[0];if(!f)return;
-  var url='music/'+f.name.replace(/\s+/g,'-');
-  C.musicOptions.push({label:f.name.replace(/\.[^.]+$/,''),url:url});C.music=url;C.musicLabel=C.musicOptions[C.musicOptions.length-1].label;
-  musicUI();$('#aud').src=URL.createObjectURL(f);$('#aud').play().catch(function(){});toast('Nhớ chép file vào thư mục music/')};
-$('#addM').onclick=function(){var u=$('#murl').value.trim();if(!u)return;C.musicOptions.push({label:$('#murlLabel').value||'Nhạc',url:u});$('#murl').value='';$('#murlLabel').value='';musicUI()};
-musicUI();
 
 /* mockapi */
 $('#apiNote').innerHTML=API?'☁ Kết nối API: <code>'+API+'</code>. Bấm <b>Đăng lên web</b> để khách thấy ngay, không cần đăng lại file.':'Chưa cấu hình API.';
