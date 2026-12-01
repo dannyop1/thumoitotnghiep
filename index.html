@@ -188,7 +188,7 @@ footer{text-align:center;padding:10px 0 60px}
 <button id="music"></button>
 <audio id="audio" loop></audio>
 
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script>
 function boot(C){
   var $ = function(id){return document.getElementById(id)};
@@ -375,7 +375,7 @@ function boot(C){
   startMusic();                                   // try right away (works if the browser allows autoplay)
   evs.forEach(function(e){addEventListener(e,startMusic,true)});   // otherwise start on the visitor's first touch
   mb.onclick=function(ev){ ev.stopPropagation(); if(audio.paused){unbind();audio.play();setLabel(true)}else{audio.pause();unbind();setLabel(false)} };
-  t('ltA',C.inviteLine1); t('ltN',C.name);
+  t('ltA',C.inviteLine1); t('ltN',C.inviteLine2||C.name);
   var opened=false;
   $('openBtn').onclick=function(){
     if(opened)return; opened=true;
