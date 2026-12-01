@@ -376,12 +376,16 @@ function boot(C){
     return go(base);
   }
   if (!base.api) return go(base);
-  var timer=setTimeout(function(){go(base)},4000);
+  var timer=setTimeout(function(){go(base)},8000);
   fetch(base.api).then(function(r){return r.json()}).then(function(list){
     var rec = Array.isArray(list) && list.length ? list[list.length-1] : null;
     var remote = rec && rec.data ? (typeof rec.data==='string'?JSON.parse(rec.data):rec.data) : null;
-    clearTimeout(timer);
-    go(remote ? Object.assign({}, base, remote) : base);
+    var cfg = remote ? Object.assign({}, base, remote) : base, jobs=[];
+    var PHU = base.api.replace(/\/config$/,'/photos');
+    ['photo','photoBack','coverPhoto'].forEach(function(k){var v=cfg[k];
+      if(typeof v==='string'&&v.indexOf('mock:')===0)
+        jobs.push(fetch(PHU+'/'+v.slice(5)).then(function(r){return r.json()}).then(function(o){cfg[k]=o.data}).catch(function(){cfg[k]=''}))});
+    return Promise.all(jobs).then(function(){clearTimeout(timer);go(cfg)});
   }).catch(function(){ clearTimeout(timer); go(base); });
 })();
 </script>

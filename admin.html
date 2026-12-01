@@ -196,21 +196,37 @@ musicUI();
 
 /* mockapi */
 $('#apiNote').innerHTML=API?'☁ Kết nối API: <code>'+API+'</code>. Bấm <b>Đăng lên web</b> để khách thấy ngay, không cần đăng lại file.':'Chưa cấu hình API.';
-function shrinkOne(key,max){return new Promise(function(res){
-  if(!C[key]||C[key].indexOf('data:')!==0)return res();
-  var img=new Image();img.onload=function(){var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
-    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);C[key]=c.toDataURL('image/jpeg',.7);res()};img.src=C[key]})}
-function shrinkPhoto(){return shrinkOne('photo',520).then(function(){return shrinkOne('photoBack',520)}).then(function(){return shrinkOne('coverPhoto',360)})}
+var IMGKEYS=[['photo',760],['photoBack',760],['coverPhoto',480]], PH=API?API.replace(/\/config$/,'/photos'):'', LIMIT=105000;
+var REFS=window.__REFS||{}, LOADED=window.__LOADED||{};
+function toBudget(src,max){return new Promise(function(res,rej){
+  var img=new Image();img.onerror=function(){rej(new Error('Không đọc được ảnh'))};
+  img.onload=function(){var s=Math.min(1,max/Math.max(img.width,img.height)),q=.85,d='',n=0;
+    do{var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);
+      if(d.length<=LIMIT)break; q-=.08; if(q<.5){q=.8;s*=.85}; n++}while(n<14);
+    res(d)};img.src=src})}
+function sendImg(key,d){
+  var h={'Content-Type':'application/json'},body=JSON.stringify({data:d}),id=REFS[key]&&REFS[key].replace('mock:','');
+  return fetch(id?PH+'/'+id:PH,{method:id?'PUT':'POST',headers:h,body:body}).then(function(r){
+    if(!r.ok)throw new Error(r.status===404?'Chưa tạo resource "photos" trên mockapi.io':'Lỗi '+r.status+' khi lưu ảnh');return r.json()}).then(function(o){REFS[key]='mock:'+o.id;LOADED[key]=d;C[key]=d;return REFS[key]})}
+function pubImages(){
+  var P={},chain=Promise.resolve();
+  IMGKEYS.forEach(function(k){var key=k[0],max=k[1];chain=chain.then(function(){
+    var v=C[key];
+    if(!v||v.indexOf('data:')!==0){delete REFS[key];P[key]=v||'';return}
+    if(v===LOADED[key]&&REFS[key]){P[key]=REFS[key];return}
+    return toBudget(v,max).then(function(d){return sendImg(key,d)}).then(function(ref){P[key]=ref})})});
+  return chain.then(function(){return P})}
 function pub(){
   if(!API)return toast('Chưa có API');
   var btn=$('#pub');btn.disabled=true;btn.textContent='Đang đăng...';
-  shrinkPhoto().then(function(){
-    var body=JSON.stringify({data:JSON.stringify(C)}),h={'Content-Type':'application/json'};
+  pubImages().then(function(P){
+    var out=Object.assign({},C,P),body=JSON.stringify({data:JSON.stringify(out)}),h={'Content-Type':'application/json'};
     return fetch(API).then(function(r){
       if(!r.ok)throw new Error(r.status===404?'Chưa tạo resource "config" trên mockapi.io':'Lỗi '+r.status);return r.json()}).then(function(list){
       var rec=Array.isArray(list)&&list.length?list[list.length-1]:null;
       return rec?fetch(API+'/'+rec.id,{method:'PUT',headers:h,body:body}):fetch(API,{method:'POST',headers:h,body:body})})
-  }).then(function(r){if(!r.ok)throw new Error('Lỗi '+r.status+' khi lưu');saveDraft();toast('Đã đăng lên web ✔')})
+  }).then(function(r){if(!r.ok)throw new Error('Lỗi '+r.status+' khi lưu');saveDraft();thumb();toast('Đã đăng lên web ✔')})
   .catch(function(e){alert('Không đăng được: '+e.message)})
   .finally(function(){btn.disabled=false;btn.textContent='☁ Đăng lên web'});
 }
@@ -225,8 +241,14 @@ $('#pub').onclick=pub;
     var rec=Array.isArray(l)&&l.length?l[l.length-1]:null;
     if(rec&&rec.data){
       var remote=typeof rec.data==='string'?JSON.parse(rec.data):rec.data;
-      try{localStorage.setItem('inviteDraft',JSON.stringify(Object.assign({},base,remote)))}catch(e){}
-      start('✔ Đã tải dữ liệu hiện tại từ API.');
+      var PHU=base.api.replace(/\/config$/,'/photos'), jobs=[];
+      window.__REFS={};window.__LOADED={};
+      ['photo','photoBack','coverPhoto'].forEach(function(k){var v=remote[k];
+        if(typeof v==='string'&&v.indexOf('mock:')===0){
+          jobs.push(fetch(PHU+'/'+v.slice(5)).then(function(r){return r.json()}).then(function(o){remote[k]=o.data;window.__REFS[k]=v;window.__LOADED[k]=o.data}).catch(function(){remote[k]=''}))}});
+      return Promise.all(jobs).then(function(){
+        try{localStorage.setItem('inviteDraft',JSON.stringify(Object.assign({},base,remote)))}catch(e){}
+        start('✔ Đã tải dữ liệu hiện tại từ API.')});
     } else start('(API chưa có dữ liệu, đang dùng config.js)');
   }).catch(function(){start('⚠ Không tải được API, đang dùng bản nháp/config.js.')});
 })();
