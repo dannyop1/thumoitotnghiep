@@ -161,7 +161,7 @@ $('#dl').onclick=function(){
 $('#reset').onclick=function(){if(confirm('Xoá bản nháp và quay về config.js gốc?')){localStorage.removeItem(KEY);location.reload()}};
 
 /* themes */
-var THEMES=[['Trắng & vàng','#b8860b','#ffffff','#f4efe6'],['Trắng & hồng','#c2185b','#ffffff','#fdeef3'],['Trắng & xanh','#1d5fa8','#ffffff','#e8f1fb'],['Navy & vàng','#d4a437','#1e3a5f','#0b1426'],['Đỏ đô','#e8b84b','#7a1f2b','#2b0a10'],['Xanh rêu','#e6c76a','#1f4d3a','#0a1f17'],['Hồng pastel','#b4475f','#e8a9b8','#8a5a78'],['Xám bạc','#c0392b','#6b7f92','#2b3644']];
+var THEMES=[['Đỏ & trắng','#c62828','#ffffff','#fdeeee'],['Trắng & vàng','#b8860b','#ffffff','#f4efe6'],['Trắng & hồng','#c2185b','#ffffff','#fdeef3'],['Trắng & xanh','#1d5fa8','#ffffff','#e8f1fb'],['Navy & vàng','#d4a437','#1e3a5f','#0b1426'],['Đỏ đô','#e8b84b','#7a1f2b','#2b0a10'],['Xanh rêu','#e6c76a','#1f4d3a','#0a1f17'],['Hồng pastel','#b4475f','#e8a9b8','#8a5a78'],['Xám bạc','#c0392b','#6b7f92','#2b3644']];
 THEMES.forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.style.background='linear-gradient(135deg,'+t[2]+','+t[3]+')';b.style.color=(t[2]==='#ffffff'||t[2]==='#e8a9b8')?'#222':'#fff';b.style.border='1px solid rgba(0,0,0,.15)';
   b.onclick=function(){C.accent=t[1];C.bg1=t[2];C.bg2=t[3];['accent','bg1','bg2'].forEach(function(k){document.querySelector('[data-k='+k+']').value=C[k]})};$('#themes').appendChild(b)});
 $('#decor').checked=C.decor!==false;$('#decor').onchange=function(){C.decor=this.checked};

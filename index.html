@@ -6,7 +6,7 @@
 <title>Thư mời tốt nghiệp</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#b8860b;--bg1:#ffffff;--bg2:#f4efe6;--ink:#181a1f}
+:root{--accent:#c62828;--bg1:#ffffff;--bg2:#fdeeee;--ink:#181a1f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif;color:#181a1f;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body{background:radial-gradient(circle at 50% 20%,var(--bg1),var(--bg2));background-attachment:fixed}
@@ -41,10 +41,10 @@ body.locked .wrap{visibility:hidden}
 #cover.opening #envScene{opacity:1}
 .envelope{position:relative;width:min(290px,80vw);height:min(194px,54vw);transform:translateY(40px) scale(.9);filter:drop-shadow(0 22px 24px rgba(60,40,10,.35));transition:transform .7s .3s cubic-bezier(.2,.8,.2,1)}
 #cover.opening .envelope{transform:translateY(30px) scale(1)}
-.env-back{position:absolute;inset:0;border-radius:6px;background:#e6d2a8}
-.env-front{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#f6e8c8,#ead6ab);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-.env-flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;background:linear-gradient(180deg,#e4cd9c,#f1dfb6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;border-radius:6px 6px 0 0}
-.seal{position:absolute;left:50%;top:58%;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c56a,var(--accent));box-shadow:0 3px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:20px;transition:opacity .3s}
+.env-back{position:absolute;inset:0;border-radius:6px;background:#8f1414}
+.env-front{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#e53935,#b71c1c);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;background:linear-gradient(180deg,#c62828,#e53935);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;border-radius:6px 6px 0 0}
+.seal{position:absolute;left:50%;top:58%;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe7a1,#d4a437);box-shadow:0 3px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:20px;transition:opacity .3s}
 .letter{position:absolute;left:5%;right:5%;top:6%;height:86%;z-index:2;background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#181a1f;padding:8px}
 .lt-s{font-size:9px}.lt-n{font-size:22px;line-height:1.1}.lt-i{font-size:26px}
 #cover.open .env-flap{animation:flapOpen .8s forwards}
@@ -73,8 +73,8 @@ body.locked .wrap{visibility:hidden}
 .front .ph{flex:1;width:100%;margin:8px 0 10px;border-radius:14px;background:linear-gradient(160deg,#cfd8e0,#9fb0bf) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:64px}
 .front .nm{font-size:22px;font-weight:600;line-height:1.2;white-space:nowrap;width:100%;overflow:hidden}
 .front .yr{color:var(--accent);font-size:11px;letter-spacing:.35em}
-.back{color:#fff;transform:rotateY(180deg);background:linear-gradient(160deg,#1f2a37,#38485a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
-.back .l1{font-size:30px}.back .l2{font-size:22px;margin:6px 0 20px;color:#f1d9b5}.back .l3{font-size:14px;opacity:.85;line-height:1.5}
+.back{color:#fff;transform:rotateY(180deg);background:linear-gradient(160deg,#8e1b1b,#c62828);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.back .l1{font-size:30px}.back .l2{font-size:22px;margin:6px 0 20px;color:#ffe6e6}.back .l3{font-size:14px;opacity:.85;line-height:1.5}
 .back .nm{font-size:24px;margin-top:8px}
 .back .rule{width:50px;height:1px;background:var(--accent);margin:18px 0}
 .shadow{width:220px;height:22px;margin-top:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%);filter:blur(7px)}
@@ -224,7 +224,7 @@ function boot(C){
   (function(){
     var NS='http://www.w3.org/2000/svg', deco=$('deco');
     var R=function(a,b){return a+Math.random()*(b-a)};
-    var petals=['#f48fb1','#f8bbd0','#ffb38a','#c9a8ff','#ffd54f','#ffffff','#ff8fa3'];
+    var petals=['#e53935','#ef5350','#f48fb1','#ffcdd2','#ffffff','#ff8a80','#c62828'];
     var greens=['#6fae7a','#4f9a6b','#8cc08a'];
     function flower(x,y,r,col,n){
       var g='<g transform="translate('+x+' '+y+') rotate('+R(0,72)+')">';
@@ -262,10 +262,10 @@ function boot(C){
     spots.forEach(function(p,i){
       var sz=R(34,52), e=document.createElement('div'); e.className='cap';
       e.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;width:'+sz+'px;height:'+sz+'px;--r0:'+R(-28,28)+'deg;animation-duration:'+R(5,8)+'s;animation-delay:-'+R(0,6)+'s';
-      e.innerHTML=capSvg(i%2?'#1f2a44':'#b8860b','#d4a437'); deco.appendChild(e);
+      e.innerHTML=capSvg(i%2?'#7f1d1d':'#c62828','#e9b200'); deco.appendChild(e);
     });
     // diplomas / sparkles / confetti
-    var cols=['#e63946','#f4a261','#e9b200','#2a9d8f','#3a86ff','#8338ec','#ff4d9d'];
+    var cols=['#e53935','#c62828','#e9b200','#ff8a80','#f48fb1','#d4a437','#b71c1c'];
     var n=window.innerWidth<500?18:30,i;
     for(i=0;i<n;i++){
       var c=document.createElement('i'); c.className='cf';
@@ -304,7 +304,7 @@ function boot(C){
     var cv=$('fx'), ctx=cv.getContext('2d'), W,H,dpr=Math.min(2,window.devicePixelRatio||1);
     function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
     size(); addEventListener('resize',size);
-    var pal=['#e63946','#f4a261','#e9b200','#2a9d8f','#3a86ff','#8338ec','#ff4d9d','#06a77d',C.accent||'#b8860b'];
+    var pal=['#e53935','#c62828','#e9b200','#ff6f61','#f06292','#d4a437','#ff8a65',C.accent||'#c62828'];
     var rockets=[], parts=[], reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
     var R=function(a,b){return a+Math.random()*(b-a)};
     function launch(x){

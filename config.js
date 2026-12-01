@@ -52,8 +52,8 @@ window.INVITE_CONFIG = {
   "music": "",
   "musicOptions": [],
   "musicLabel": "SWIM · BTS",
-  "accent": "#b8860b",
+  "accent": "#c62828",
   "bg1": "#ffffff",
-  "bg2": "#f4efe6",
+  "bg2": "#fdeeee",
   "decor": true
 };
