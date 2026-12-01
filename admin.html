@@ -119,7 +119,7 @@ textarea{min-height:90px}
 </main>
 <div id="toast"></div>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script>
 function adminInit(){
 var KEY='inviteDraft';
@@ -201,7 +201,7 @@ musicUI();
 
 /* mockapi */
 $('#apiNote').innerHTML=API?'☁ Kết nối API: <code>'+API+'</code>. Bấm <b>Đăng lên web</b> để khách thấy ngay, không cần đăng lại file.':'Chưa cấu hình API.';
-var IMGKEYS=[['photo',760],['photoBack',760],['coverPhoto',480]], PH=API?API.replace(/\/config$/,'/photos'):'', LIMIT=105000;
+var IMGKEYS=[['photo',760],['photoBack',760],['coverPhoto',480]], PH=API?API.replace(/\/config$/,'/photos'):'', LIMIT=90000;
 var REFS=window.__REFS||{}, LOADED=window.__LOADED||{};
 function toBudget(src,max){return new Promise(function(res,rej){
   var img=new Image();img.onerror=function(){rej(new Error('Không đọc được ảnh'))};
