@@ -49,6 +49,9 @@ window.INVITE_CONFIG = {
       "text": "Giao lưu, chụp ảnh & chúc mừng"
     }
   ],
+  "contactLabel": "Liên hệ",
+  "contactName": "Thuy Duong",
+  "contactPhone": "0818900601",
   "footer": "TỐT NGHIỆP 2026 · ĐẠI HỌC KIẾN TRÚC TP.HCM",
   "music": "",
   "musicOptions": [],

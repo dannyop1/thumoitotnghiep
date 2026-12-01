@@ -85,6 +85,11 @@ textarea{min-height:90px}
   <div id="parking"></div><button id="addP">+ Thêm bãi xe</button>
 </div>
 
+<div class="card"><div class="lg">Liên hệ</div>
+  <label>Tiêu đề (vd Liên hệ)</label><input data-k="contactLabel">
+  <div class="two"><div><label>Tên</label><input data-k="contactName"></div><div><label>Số điện thoại (để trống = ẩn)</label><input data-k="contactPhone" type="tel"></div></div>
+</div>
+
 <div class="card"><div class="lg">Chương trình</div>
   <div id="schedule"></div><button id="addS">+ Thêm mục</button>
 </div>
@@ -114,7 +119,7 @@ textarea{min-height:90px}
 </main>
 <div id="toast"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=4"></script>
 <script>
 function adminInit(){
 var KEY='inviteDraft';

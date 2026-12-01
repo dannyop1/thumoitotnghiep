@@ -102,6 +102,8 @@ section{margin:34px 0}
 .park a::before{content:attr(data-n);display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#fff;color:#8e1b1b;margin-right:8px;font-size:11px}
 .sch{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}.sch:first-of-type{border-top:0}
 .sch time{flex:0 0 106px;font-weight:600;font-size:14px;color:var(--gold)}.sch div{font-size:14px;line-height:1.5}
+#contact{display:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);text-align:center}
+#contact a{display:inline-block;margin-top:8px;color:#fff;text-decoration:none;font:600 17px 'Playfair Display',Georgia,serif;padding:10px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
 footer{text-align:center;padding:10px 0 60px}
 #music{position:fixed;right:12px;bottom:12px;z-index:60;display:none;padding:9px 14px;border-radius:99px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.9);color:#181a1f;font:12px Inter;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
@@ -176,6 +178,7 @@ footer{text-align:center;padding:10px 0 60px}
   <section class="glass reveal">
     <div class="small" style="margin-bottom:10px">Chương trình</div>
     <div id="sched"></div>
+    <div class="contact" id="contact"><div class="small" id="ctLabel"></div><a id="ctLink"></a></div>
   </section>
 
   <footer class="small" id="footer"></footer>
@@ -183,7 +186,7 @@ footer{text-align:center;padding:10px 0 60px}
 <button id="music"></button>
 <audio id="audio" loop></audio>
 
-<script src="config.js"></script>
+<script src="config.js?v=4"></script>
 <script>
 function boot(C){
   var $ = function(id){return document.getElementById(id)};
@@ -204,6 +207,8 @@ function boot(C){
   t('pNote',C.parkingNote);
   (C.parking||[]).forEach(function(p,i){var a=document.createElement('a');a.href=p.url||'#';a.target='_blank';a.rel='noopener';a.dataset.n=i+1;a.textContent=p.text+' ↗';$('pList').appendChild(a)});
   (C.schedule||[]).forEach(function(s){var d=document.createElement('div');d.className='sch';var a=document.createElement('time');a.textContent=s.time;var b=document.createElement('div');b.textContent=s.text;d.append(a,b);$('sched').appendChild(d)});
+  if(C.contactPhone){ $('contact').style.display='block'; t('ctLabel',C.contactLabel||'Liên hệ');
+    var cl=$('ctLink'); cl.textContent='📞 '+(C.contactName?C.contactName+' - ':'')+C.contactPhone; cl.href='tel:'+C.contactPhone.replace(/[^+\d]/g,''); }
   t('footer',C.footer);
 
   // countdown
