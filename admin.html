@@ -51,6 +51,10 @@ textarea{min-height:90px}
   <input type="file" id="file" accept="image/*">
   <input data-k="photo" placeholder="https://... hoặc để trống" style="margin-top:6px">
   <div id="thumb"></div>
+  <label>Ảnh mặt sau thẻ thiệp (phủ kín thẻ; để trống sẽ hiện chữ lời mời)</label>
+  <input type="file" id="bfile" accept="image/*">
+  <input data-k="photoBack" placeholder="https://... hoặc để trống" style="margin-top:6px">
+  <div id="bthumb" style="width:90px;height:120px;border-radius:8px;background:#ddd center/cover;margin-top:8px"></div>
   <label>Ảnh trang bìa "Open Invitation" (hình tròn; để trống sẽ dùng ảnh chân dung ở trên)</label>
   <input type="file" id="cfile" accept="image/*">
   <input data-k="coverPhoto" placeholder="https://... hoặc để trống" style="margin-top:6px">
@@ -126,7 +130,7 @@ document.querySelectorAll('[data-k]').forEach(function(el){
   el.value=C[el.dataset.k]||'';
   el.addEventListener('input',function(){C[el.dataset.k]=el.value;thumb()});
 });
-function thumb(){$('#thumb').style.backgroundImage=C.photo?'url("'+C.photo+'")':'none';var cp=C.coverPhoto||C.photo;$('#cthumb').style.backgroundImage=cp?'url("'+cp+'")':'none'}thumb();
+function thumb(){$('#thumb').style.backgroundImage=C.photo?'url("'+C.photo+'")':'none';$('#bthumb').style.backgroundImage=C.photoBack?'url("'+C.photoBack+'")':'none';var cp=C.coverPhoto||C.photo;$('#cthumb').style.backgroundImage=cp?'url("'+cp+'")':'none'}thumb();
 
 function pickImg(inputId,key,max){$(inputId).onchange=function(e){var f=e.target.files[0];if(!f)return;
   var img=new Image(),u=URL.createObjectURL(f);
@@ -134,7 +138,7 @@ function pickImg(inputId,key,max){$(inputId).onchange=function(e){var f=e.target
     c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     C[key]=c.toDataURL('image/jpeg',.85);document.querySelector('[data-k='+key+']').value='(ảnh đã chọn từ máy)';thumb();toast('Đã nạp ảnh')};
   img.src=u}}
-pickImg('#file','photo',900);pickImg('#cfile','coverPhoto',600);
+pickImg('#file','photo',900);pickImg('#bfile','photoBack',900);pickImg('#cfile','coverPhoto',600);
 
 function list(id,arr,fields,cls){
   var box=$('#'+id);box.innerHTML='';
@@ -196,7 +200,7 @@ function shrinkOne(key,max){return new Promise(function(res){
   if(!C[key]||C[key].indexOf('data:')!==0)return res();
   var img=new Image();img.onload=function(){var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
     c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);C[key]=c.toDataURL('image/jpeg',.7);res()};img.src=C[key]})}
-function shrinkPhoto(){return shrinkOne('photo',520).then(function(){return shrinkOne('coverPhoto',360)})}
+function shrinkPhoto(){return shrinkOne('photo',520).then(function(){return shrinkOne('photoBack',520)}).then(function(){return shrinkOne('coverPhoto',360)})}
 function pub(){
   if(!API)return toast('Chưa có API');
   var btn=$('#pub');btn.disabled=true;btn.textContent='Đang đăng...';

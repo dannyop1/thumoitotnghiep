@@ -10,6 +10,7 @@ window.INVITE_CONFIG = {
   "openButton": "Mở thiệp mời →",
   "photo": "",
   "coverPhoto": "",
+  "photoBack": "",
   "cardNo": "SỐ 2026-TN",
   "flipHint": "Chạm vào thẻ để lật",
   "backText": "Đến chung vui lễ tốt nghiệp của",

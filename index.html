@@ -76,6 +76,9 @@ body.locked .wrap{visibility:hidden}
 .front .nm{font-size:22px;font-weight:600;line-height:1.2;white-space:nowrap;width:100%;overflow:hidden}
 .front .yr{color:#c62828;font-size:11px;letter-spacing:.35em}
 .back{color:#fff;transform:rotateY(180deg);background:linear-gradient(160deg,#8e1b1b,#c62828);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.back .bph{display:none;position:absolute;inset:0;background:#8e1b1b center/cover no-repeat}
+.back.has-photo .bph{display:block}
+.back.has-photo>*:not(.bph){display:none}
 .back .l1{font-size:30px}.back .l2{font-size:22px;margin:6px 0 20px;color:#ffe6e6}.back .l3{font-size:14px;opacity:.85;line-height:1.5}
 .back .nm{font-size:24px;margin-top:8px}
 .back .rule{width:50px;height:1px;background:var(--accent);margin:18px 0}
@@ -136,7 +139,8 @@ footer{text-align:center;padding:10px 0 60px}
         <div class="face front">
                     <div class="ph" id="ph"></div>
                   </div>
-        <div class="face back">
+        <div class="face back" id="backFace">
+          <div class="bph" id="bph"></div>
           <div class="script l1" id="b1"></div>
           <div class="script l2" id="b2"></div>
           <div class="rule"></div>
@@ -291,6 +295,7 @@ function boot(C){
     fitAll(); addEventListener('resize',fitAll); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
   })();
 
+  if (C.photoBack) { $('bph').style.backgroundImage='url("'+C.photoBack.replace(/"/g,'%22')+'")'; $('backFace').classList.add('has-photo'); }
   // cover photo
   var cp = C.coverPhoto || C.photo;
   if (cp) $('coverPhoto').style.backgroundImage='url("'+cp.replace(/"/g,'%22')+'")'; else $('coverPhoto').textContent='🎓';
