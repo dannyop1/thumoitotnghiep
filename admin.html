@@ -94,13 +94,18 @@ textarea{min-height:90px}
   <div id="schedule"></div><button id="addS">+ Thêm mục</button>
 </div>
 
-<div class="card"><div class="lg">Giao diện &amp; nền tốt nghiệp</div>
-  <label>Chủ đề màu có sẵn</label>
+<div class="card"><div class="lg">Giao diện</div>
+  <label>Bộ màu chữ có sẵn</label>
   <div id="themes" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-  <div class="two"><div><label>Màu nhấn</label><input type="color" data-k="accent"></div>
-  <div><label>Chân trang</label><input data-k="footer"></div></div>
-  <div class="two"><div><label>Màu nền 1</label><input type="color" data-k="bg1"></div><div><label>Màu nền 2</label><input type="color" data-k="bg2"></div></div>
-  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="decor" style="width:auto"> Hiệu ứng nền: pháo hoa</label>
+  <div class="two"><div><label>Màu chữ chính</label><input type="color" data-k="textColor"></div>
+  <div><label>Màu nhấn (nút, tiêu đề nhỏ, hoa văn)</label><input type="color" data-k="accentColor"></div></div>
+  <label>Chân trang</label><input data-k="footer">
+  <label>Ảnh nền (chọn từ máy hoặc dán link)</label>
+  <input type="file" id="bgfile" accept="image/*">
+  <input data-k="bgImage" placeholder="bg.jpg hoặc https://..." style="margin-top:6px">
+  <div id="bgthumb" style="width:90px;height:160px;border-radius:8px;background:#ddd center/cover;margin-top:8px"></div>
+  <button id="bgdef" style="margin-top:8px">Dùng lại ảnh nền mặc định</button>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="decor" style="width:auto"> Hiệu ứng nền: pháo hoa, mũ tốt nghiệp, confetti</label>
 </div>
 
 <div class="card"><div class="lg">Nhạc nền</div>
@@ -119,7 +124,7 @@ textarea{min-height:90px}
 </main>
 <div id="toast"></div>
 
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script>
 function adminInit(){
 var KEY='inviteDraft';
@@ -135,7 +140,7 @@ document.querySelectorAll('[data-k]').forEach(function(el){
   el.value=C[el.dataset.k]||'';
   el.addEventListener('input',function(){C[el.dataset.k]=el.value;thumb()});
 });
-function thumb(){$('#thumb').style.backgroundImage=C.photo?'url("'+C.photo+'")':'none';$('#bthumb').style.backgroundImage=C.photoBack?'url("'+C.photoBack+'")':'none';var cp=C.coverPhoto||C.photo;$('#cthumb').style.backgroundImage=cp?'url("'+cp+'")':'none'}thumb();
+function thumb(){$('#thumb').style.backgroundImage=C.photo?'url("'+C.photo+'")':'none';$('#bthumb').style.backgroundImage=C.photoBack?'url("'+C.photoBack+'")':'none';$('#bgthumb').style.backgroundImage=C.bgImage?'url("'+C.bgImage+'")':'none';var cp=C.coverPhoto||C.photo;$('#cthumb').style.backgroundImage=cp?'url("'+cp+'")':'none'}thumb();
 
 function pickImg(inputId,key,max){$(inputId).onchange=function(e){var f=e.target.files[0];if(!f)return;
   var img=new Image(),u=URL.createObjectURL(f);
@@ -143,7 +148,7 @@ function pickImg(inputId,key,max){$(inputId).onchange=function(e){var f=e.target
     c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     C[key]=c.toDataURL('image/jpeg',.85);document.querySelector('[data-k='+key+']').value='(ảnh đã chọn từ máy)';thumb();toast('Đã nạp ảnh')};
   img.src=u}}
-pickImg('#file','photo',900);pickImg('#bfile','photoBack',900);pickImg('#cfile','coverPhoto',600);
+pickImg('#file','photo',900);pickImg('#bgfile','bgImage',1280);pickImg('#bfile','photoBack',900);pickImg('#cfile','coverPhoto',600);
 
 function list(id,arr,fields,cls){
   var box=$('#'+id);box.innerHTML='';
@@ -170,10 +175,11 @@ $('#dl').onclick=function(){
 $('#reset').onclick=function(){if(confirm('Xoá bản nháp và quay về config.js gốc?')){localStorage.removeItem(KEY);location.reload()}};
 
 /* themes */
-var THEMES=[['Đỏ & trắng','#c62828','#ffffff','#fdeeee'],['Trắng & vàng','#b8860b','#ffffff','#f4efe6'],['Trắng & hồng','#c2185b','#ffffff','#fdeef3'],['Trắng & xanh','#1d5fa8','#ffffff','#e8f1fb'],['Navy & vàng','#d4a437','#1e3a5f','#0b1426'],['Đỏ đô','#e8b84b','#7a1f2b','#2b0a10'],['Xanh rêu','#e6c76a','#1f4d3a','#0a1f17'],['Hồng pastel','#b4475f','#e8a9b8','#8a5a78'],['Xám bạc','#c0392b','#6b7f92','#2b3644']];
-THEMES.forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.style.background='linear-gradient(135deg,'+t[2]+','+t[3]+')';b.style.color=(t[2]==='#ffffff'||t[2]==='#e8a9b8')?'#222':'#fff';b.style.border='1px solid rgba(0,0,0,.15)';
-  b.onclick=function(){C.accent=t[1];C.bg1=t[2];C.bg2=t[3];['accent','bg1','bg2'].forEach(function(k){document.querySelector('[data-k='+k+']').value=C[k]})};$('#themes').appendChild(b)});
+var THEMES=[['Đỏ rượu','#d32f2f','#6b1218'],['Đen & đỏ','#c62828','#1a1a1a'],['Vàng đồng','#b8860b','#3b2a10'],['Xanh navy','#1d5fa8','#10233f'],['Chữ trắng','#f3d38a','#ffffff']];
+THEMES.forEach(function(t){var b=document.createElement('button');b.textContent=t[0];b.style.cssText='background:'+t[2]+';color:'+(t[2]==='#ffffff'?'#222':'#fff')+';border:3px solid '+t[1];
+  b.onclick=function(){C.accentColor=t[1];C.textColor=t[2];['accentColor','textColor'].forEach(function(k){document.querySelector('[data-k='+k+']').value=C[k]})};$('#themes').appendChild(b)});
 $('#decor').checked=C.decor!==false;$('#decor').onchange=function(){C.decor=this.checked};
+$('#bgdef').onclick=function(){C.bgImage='bg.jpg';document.querySelector('[data-k=bgImage]').value='bg.jpg';thumb()};
 
 /* music */
 C.musicOptions=C.musicOptions||[];
@@ -201,14 +207,14 @@ musicUI();
 
 /* mockapi */
 $('#apiNote').innerHTML=API?'☁ Kết nối API: <code>'+API+'</code>. Bấm <b>Đăng lên web</b> để khách thấy ngay, không cần đăng lại file.':'Chưa cấu hình API.';
-var IMGKEYS=[['photo',760],['photoBack',760],['coverPhoto',480]], PH=API?API.replace(/\/config$/,'/photos'):'', LIMIT=90000;
+var IMGKEYS=[['photo',760],['photoBack',760],['coverPhoto',480],['bgImage',1000]], PH=API?API.replace(/\/config$/,'/photos'):'', LIMIT=90000;
 var REFS=window.__REFS||{}, LOADED=window.__LOADED||{};
 function toBudget(src,max){return new Promise(function(res,rej){
   var img=new Image();img.onerror=function(){rej(new Error('Không đọc được ảnh'))};
   img.onload=function(){var s=Math.min(1,max/Math.max(img.width,img.height)),q=.85,d='',n=0;
     do{var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);
-      if(d.length<=LIMIT)break; q-=.08; if(q<.5){q=.8;s*=.85}; n++}while(n<14);
+      if(d.length<=LIMIT)break; if(q>.5)q-=.1; else s*=.85; n++}while(n<30);
     res(d)};img.src=src})}
 function sendImg(key,d){
   var h={'Content-Type':'application/json'},body=JSON.stringify({data:d}),id=REFS[key]&&REFS[key].replace('mock:','');
@@ -248,7 +254,7 @@ $('#pub').onclick=pub;
       var remote=typeof rec.data==='string'?JSON.parse(rec.data):rec.data;
       var PHU=base.api.replace(/\/config$/,'/photos'), jobs=[];
       window.__REFS={};window.__LOADED={};
-      ['photo','photoBack','coverPhoto'].forEach(function(k){var v=remote[k];
+      ['photo','photoBack','coverPhoto','bgImage'].forEach(function(k){var v=remote[k];
         if(typeof v==='string'&&v.indexOf('mock:')===0){
           jobs.push(fetch(PHU+'/'+v.slice(5)).then(function(r){return r.json()}).then(function(o){remote[k]=o.data;window.__REFS[k]=v;window.__LOADED[k]=o.data}).catch(function(){remote[k]=''}))}});
       return Promise.all(jobs).then(function(){
