@@ -2,7 +2,7 @@ window.INVITE_CONFIG = {
   "api": "https://6b0d355b895470b8a15fc8c1.mockapi.io/config",
   "pageTitle": "GRADUATION 2026",
   "name": "Nguyen Duong Thuy Duong",
-  "topLabel": "SWIM · BTS",
+  "topLabel": "",
   "subtitle": "GRADUATION 2026 · HCMC UAH",
   "inviteLine1": "Cordially Inviting",
   "inviteLine2": "You & Your Family",

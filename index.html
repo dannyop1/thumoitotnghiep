@@ -62,6 +62,8 @@ body.locked .wrap{visibility:hidden}
 #cover .cp{position:relative;width:176px;height:176px;border-radius:50%;border:4px solid #fff;outline:2px solid var(--accent);box-shadow:0 14px 34px -12px rgba(30,30,60,.5);background:#e8e2d6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:6px}
 #cover h1{font-size:32px;line-height:1.2;margin:14px 0 10px;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden}
 #cover .line{font-size:26px;margin:2px 0}
+#cover #i1{font-size:19px}
+#topLabel:empty{display:none}
 #cover button{margin-top:34px;padding:14px 30px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:#fff;text-shadow:none;font:600 14px Inter;letter-spacing:.08em;box-shadow:0 10px 24px -8px var(--accent)}
 #cover button:active{transform:scale(.97)}
 
@@ -79,7 +81,7 @@ body.locked .wrap{visibility:hidden}
 .back .bph{display:none;position:absolute;inset:0;background:#8e1b1b center/cover no-repeat}
 .back.has-photo .bph{display:block}
 .back.has-photo>*:not(.bph){display:none}
-.back .l1{font-size:30px}.back .l2{font-size:22px;margin:6px 0 20px;color:#ffe6e6}.back .l3{font-size:14px;opacity:.85;line-height:1.5}
+.back .l1{font-size:23px}.back .l2{font-size:22px;margin:6px 0 20px;color:#ffe6e6}.back .l3{font-size:14px;opacity:.85;line-height:1.5}
 .back .nm{font-size:24px;margin-top:8px}
 .back .rule{width:50px;height:1px;background:var(--accent);margin:18px 0}
 .shadow{width:220px;height:22px;margin-top:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%);filter:blur(7px)}
@@ -186,7 +188,7 @@ footer{text-align:center;padding:10px 0 60px}
 <button id="music"></button>
 <audio id="audio" loop></audio>
 
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script>
 function boot(C){
   var $ = function(id){return document.getElementById(id)};
